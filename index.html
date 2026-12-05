@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세무회계 도구 모음</title>
+<meta name="description" content="신고서 작성기와 세무회계 간단 계산기를 한곳에 모았습니다.">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#fff; --ink:#1b2130; --ink-2:#5a6274; --ink-3:#8a91a1;
+    --line:#e3e6ec; --brand:#1f4fd1; --brand-ink:#163a9c; --brand-soft:#eaf0ff;
+    --ok:#127a46; --ok-soft:#e6f5ec; --wait:#8a5a00; --wait-soft:#fff4dc;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+    -webkit-font-smoothing:antialiased; word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+  /* 머리 */
+  header.top{background:var(--surface); border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex; align-items:center; gap:12px; height:64px}
+  .logo{width:34px; height:34px; border-radius:9px; background:var(--brand); color:#fff;
+        display:grid; place-items:center; font-weight:800; font-size:15px; letter-spacing:-.5px}
+  .site-name{font-weight:700; font-size:17px}
+
+  .hero{padding:44px 0 28px}
+  .hero h1{margin:0 0 8px; font-size:30px; letter-spacing:-.6px; line-height:1.3}
+  .hero p{margin:0; color:var(--ink-2); font-size:16px}
+
+  /* 도구 막대 */
+  .toolbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:20px}
+  .tabs{display:flex; gap:6px; flex-wrap:wrap}
+  .tab{border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+       padding:8px 14px; border-radius:999px; font:inherit; font-size:14px; cursor:pointer}
+  .tab:hover{border-color:#c9ceda; color:var(--ink)}
+  .tab[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+  .tab .n{opacity:.6; margin-left:4px; font-size:12px}
+  .search{position:relative; flex:0 1 280px}
+  .search input{width:100%; padding:9px 12px 9px 34px; border:1px solid var(--line); border-radius:10px;
+                font:inherit; font-size:14px; background:var(--surface); color:var(--ink)}
+  .search input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
+  .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--ink-3)}
+
+  /* 배너 */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; padding-bottom:48px}
+  .card{position:relative; display:flex; flex-direction:column; background:var(--surface);
+        border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; text-decoration:none;
+        transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+  a.card:hover{transform:translateY(-2px); border-color:#c9d4f3; box-shadow:0 10px 24px -12px rgba(31,79,209,.35)}
+  a.card:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+  .card.is-wait{opacity:.78}
+  .band{height:96px; padding:18px 20px; display:flex; align-items:flex-end; justify-content:space-between; color:#fff}
+  .band .kind{font-size:12px; font-weight:600; letter-spacing:.3px; background:rgba(255,255,255,.18);
+              padding:3px 9px; border-radius:999px}
+  .band .mark{font-size:34px; font-weight:800; letter-spacing:-1px; opacity:.95; line-height:1}
+  .body{padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .title-row{display:flex; align-items:center; gap:8px; justify-content:space-between}
+  .card h2{margin:0; font-size:18px; letter-spacing:-.3px}
+  .badge{flex:none; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px}
+  .badge.ok{background:var(--ok-soft); color:var(--ok)}
+  .badge.wait{background:var(--wait-soft); color:var(--wait)}
+  .desc{margin:0; color:var(--ink-2); font-size:14px}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+  .tags span{font-size:12px; color:var(--ink-2); background:var(--bg); border:1px solid var(--line);
+             padding:1px 8px; border-radius:6px}
+  .go{margin-top:auto; padding-top:10px; font-size:14px; font-weight:600; color:var(--brand)}
+  .card.is-wait .go{color:var(--ink-3)}
+  .empty{grid-column:1/-1; text-align:center; color:var(--ink-3); padding:48px 0}
+
+  footer{border-top:1px solid var(--line); background:var(--surface); color:var(--ink-3); font-size:13px}
+  footer .wrap{padding-top:20px; padding-bottom:28px}
+  footer p{margin:0 0 4px}
+
+  @media (max-width:560px){
+    .hero{padding:28px 0 20px}
+    .hero h1{font-size:24px}
+    .search{flex:1 1 100%}
+    .grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ a.card{transition:none} a.card:hover{transform:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">세</div>
+    <div class="site-name">세무회계 도구 모음</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>신고서 작성기와 계산기를 한곳에서</h1>
+    <p>배너를 누르면 해당 도구가 새 탭에서 열립니다.</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs" role="group" aria-label="분류"></div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="도구 이름으로 찾기" aria-label="도구 검색">
+    </label>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>이 사이트의 도구는 실무 참고용입니다. 실제 신고 전에는 홈택스 서식과 관련 법령을 확인하세요.</p>
+    <p>© <span id="year"></span> 세무회계 도구 모음</p>
+  </div>
+</footer>
+
+<script>
+/* ──────────────────────────────────────────────────────────────
+   배너 목록 — 새 도구를 만들면 여기에 객체 하나를 추가하면 됩니다.
+   title  : 배너 제목
+   desc   : 한두 줄 설명
+   cat    : "신고서" 또는 "계산기" (CATEGORIES에 있는 이름)
+   url    : 열 주소. 비워 두면("") '준비 중'으로 표시되고 눌리지 않습니다.
+   mark   : 배너 색 띠에 크게 들어갈 글자 (예: "법인", "VAT")
+   color  : 배너 색 띠 색상 (CSS 색)
+   tags   : 작은 꼬리표들 (선택)
+   ────────────────────────────────────────────────────────────── */
+const CATEGORIES = ["신고서", "계산기"];
+
+const TOOLS = [
+  {
+    title: "법인세 과세표준 및 세액신고서 작성기",
+    desc:  "각 사업연도 소득, 과세표준을 단계별로 입력하고 엑셀과 대조해 법인세 신고서 서식을 채웁니다.",
+    cat:   "신고서",
+    url:   "https://corp-tax-singo.vercel.app",
+    mark:  "법인",
+    color: "linear-gradient(135deg,#1f4fd1,#3b7bff)",
+    tags:  ["법인세", "엑셀 불러오기", "서식 인쇄"]
+  },
+  // ↓ 아래는 자리 표시용 예시입니다. 실제 도구가 생기면 url을 채우거나, 필요 없으면 지우세요.
+  {
+    title: "부가가치세 신고서 작성기",
+    desc:  "매출·매입세액을 정리해 부가가치세 신고서를 작성합니다.",
+    cat:   "신고서",
+    url:   "",
+    mark:  "VAT",
+    color: "linear-gradient(135deg,#0e7c66,#21a786)",
+    tags:  ["부가가치세"]
+  },
+  {
+    title: "종합소득세 신고서 작성기",
+    desc:  "사업·근로·기타소득을 합산해 종합소득세 신고서를 작성합니다.",
+    cat:   "신고서",
+    url:   "",
+    mark:  "종소",
+    color: "linear-gradient(135deg,#7a3fd1,#a06bff)",
+    tags:  ["종합소득세"]
+  },
+  {
+    title: "간단 세액 계산기",
+    desc:  "과세표준을 넣으면 세율 구간에 따라 산출세액을 바로 계산합니다.",
+    cat:   "계산기",
+    url:   "",
+    mark:  "%",
+    color: "linear-gradient(135deg,#c2551b,#ec7a3c)",
+    tags:  ["세율표"]
+  }
+];
+/* ──────────────────────────────────────────────────────────── */
+
+const $grid = document.getElementById("grid");
+const $tabs = document.getElementById("tabs");
+const $q = document.getElementById("q");
+let current = "전체";
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderTabs(){
+  const names = ["전체", ...CATEGORIES];
+  $tabs.innerHTML = names.map(n => {
+    const count = n === "전체" ? TOOLS.length : TOOLS.filter(t => t.cat === n).length;
+    return `<button class="tab" type="button" data-cat="${esc(n)}" aria-pressed="${n === current}">${esc(n)}<span class="n">${count}</span></button>`;
+  }).join("");
+}
+
+function card(t){
+  const ready = !!t.url;
+  const tag = ready ? "a" : "div";
+  const attrs = ready
+    ? `href="${esc(t.url)}" target="_blank" rel="noopener"`
+    : `aria-disabled="true"`;
+  return `
+  <${tag} class="card${ready ? "" : " is-wait"}" ${attrs}>
+    <div class="band" style="background:${esc(t.color || "var(--brand)")}">
+      <span class="kind">${esc(t.cat)}</span>
+      <span class="mark">${esc(t.mark || "")}</span>
+    </div>
+    <div class="body">
+      <div class="title-row">
+        <h2>${esc(t.title)}</h2>
+        <span class="badge ${ready ? "ok" : "wait"}">${ready ? "사용 가능" : "준비 중"}</span>
+      </div>
+      <p class="desc">${esc(t.desc)}</p>
+      ${t.tags && t.tags.length ? `<div class="tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      <div class="go">${ready ? "열기 →" : "곧 공개됩니다"}</div>
+    </div>
+  </${tag}>`;
+}
+
+function render(){
+  const q = $q.value.trim().toLowerCase();
+  const list = TOOLS
+    .filter(t => current === "전체" || t.cat === current)
+    .filter(t => !q || [t.title, t.desc, ...(t.tags || [])].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (!!b.url) - (!!a.url));   // 사용 가능한 도구를 앞에
+  $grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">찾는 도구가 없습니다.</div>`;
+}
+
+$tabs.addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  current = b.dataset.cat; renderTabs(); render();
+});
+$q.addEventListener("input", render);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderTabs(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# 원본 자료·큰 파일은 올리지 않음
+*.xlsx
+*.xls
+~$*
+
+# 로컬 설정·배포 정보
+.claude/settings.local.json
+.vercel/
+.env*
+
+# 시스템 파일
+Thumbs.db
+Desktop.ini
+.DS_Store
