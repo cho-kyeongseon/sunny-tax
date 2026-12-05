@@ -259,6 +259,9 @@ const TOOLS = [
   { id:"fin", tab:"calc", sub:"조회", title:"기업 재무정보 조회", mark:"재무",
     desc:"기업명을 검색해 요약재무제표, 재무상태표, 주식발행정보를 확인합니다.",
     url:"https://financial-three-theta.vercel.app", tags:["재무제표","공공데이터"] },
+  { id:"classify", tab:"calc", sub:"판정", title:"소득구분 에이전트", mark:"구분",
+    desc:"소득대장으로 지급 건별 소득구분(근로·사업·기타·이자·배당)을 정하고 원천징수세액과 사람별 필요서류를 정리합니다. 지금은 Claude Code에서 쓰는 도구라 웹 버전을 준비하고 있습니다.",
+    url:"" /* GitHub: https://github.com/cho-kyeongseon/income-classifier-agent (Claude Code 에이전트, 웹 배포 없음) */, tags:[] },
   // 배포는 됐지만 아직 '준비 중입니다' 화면인 도구. 완성되면 url 주석을 풀어 넣으세요.
   { id:"wht", tab:"forms", sub:"원천세", title:"원천징수이행상황신고서 작성기", mark:"원천",
     desc:"급여대장 엑셀로 원천징수이행상황신고서와 검토용 엑셀을 만듭니다. 지금은 PC용 프로그램이라 웹 버전을 준비하고 있습니다.",
