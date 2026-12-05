@@ -3,268 +3,330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>세무회계 도구 모음</title>
-<meta name="description" content="신고서 작성기와 세무회계 간단 계산기를 한곳에 모았습니다.">
+<title>세무회계 도구</title>
+<meta name="description" content="법인세 신고서 작성기, 급여 계산기, 장부·일용직 판정 도구와 세무 신고 일정을 한곳에 모았습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f5f6f8; --surface:#fff; --ink:#1b2130; --ink-2:#5a6274; --ink-3:#8a91a1;
-    --line:#e3e6ec; --brand:#1f4fd1; --brand-ink:#163a9c; --brand-soft:#eaf0ff;
-    --ok:#127a46; --ok-soft:#e6f5ec; --wait:#8a5a00; --wait-soft:#fff4dc;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{
-    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    background:var(--bg); color:var(--ink); line-height:1.55;
-    -webkit-font-smoothing:antialiased; word-break:keep-all;
-  }
-  a{color:inherit}
-  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+/* VOICE  work: 세무 실무자가 매일 여는 도구함
+   IDEA   스위스 철도 시간표 — 신고 기한이 출발 시각처럼 걸리고, 도구는 노선표의 한 줄
+   PICTURE 첫 화면 오른쪽의 검은 '다음 기한' 게시판: 빨간 큰 날짜, D-day, 이어지는 기한들
+   COLOUR 흰 바탕, 검정 글자, 신호 빨강 #e4002b, 회색 하나 / 밤에는 #0e0e0e
+   TYPE   Archivo(넓은 폭 800) 숫자·라틴 + Pretendard 한글
+   LAYOUT 노트북: 제목 왼쪽 / 게시판 오른쪽 45%, 아래로 도구 노선표, 신고 일정표, 검은 꼬리말. 폰: 제목 → 게시판 → 목록 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#666666,#a3a3a3);
+  --line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;
+  --board:light-dark(#111111,#1b1b1b);--boardink:#f5f5f5;--boardmute:#9a9a9a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.num{font-family:"Archivo","Pretendard",sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
 
-  /* 머리 */
-  header.top{background:var(--surface); border-bottom:1px solid var(--line)}
-  header.top .wrap{display:flex; align-items:center; gap:12px; height:64px}
-  .logo{width:34px; height:34px; border-radius:9px; background:var(--brand); color:#fff;
-        display:grid; place-items:center; font-weight:800; font-size:15px; letter-spacing:-.5px}
-  .site-name{font-weight:700; font-size:17px}
+/* 머리 */
+.top{border-top:8px solid var(--ink);border-bottom:1px solid var(--line);padding-block:0}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand i{width:14px;height:14px;background:var(--red);display:block}
+.nav{display:flex;gap:24px;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
 
-  .hero{padding:44px 0 28px}
-  .hero h1{margin:0 0 8px; font-size:30px; letter-spacing:-.6px; line-height:1.3}
-  .hero p{margin:0; color:var(--ink-2); font-size:16px}
+/* 첫 화면 */
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch}
+.hero .in>div:first-child{display:flex;flex-direction:column}
+.cats{margin-top:auto}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.03em;margin:8px 0 20px;font-weight:800}
+.lead{font-size:17px;color:var(--mute);max-width:34em;margin:0 0 28px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid var(--ink)}
+.cats a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--line);font-weight:600}
+.cats a:nth-child(odd){padding-right:20px}
+.cats a:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+.cats a:hover{color:var(--red)}
+.cats .num{font-size:22px}
 
-  /* 도구 막대 */
-  .toolbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:20px}
-  .tabs{display:flex; gap:6px; flex-wrap:wrap}
-  .tab{border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
-       padding:8px 14px; border-radius:999px; font:inherit; font-size:14px; cursor:pointer}
-  .tab:hover{border-color:#c9ceda; color:var(--ink)}
-  .tab[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
-  .tab .n{opacity:.6; margin-left:4px; font-size:12px}
-  .search{position:relative; flex:0 1 280px}
-  .search input{width:100%; padding:9px 12px 9px 34px; border:1px solid var(--line); border-radius:10px;
-                font:inherit; font-size:14px; background:var(--surface); color:var(--ink)}
-  .search input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
-  .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--ink-3)}
+.board{background:var(--board);color:var(--boardink);padding:28px clamp(20px,3vw,36px);display:flex;flex-direction:column}
+.board-h{display:flex;justify-content:space-between;font-size:14px;color:var(--boardmute);border-bottom:1px solid #333;padding-bottom:12px}
+.next{padding:20px 0 22px;border-bottom:1px solid #333}
+.next .date{font-size:clamp(64px,9vw,104px);line-height:1;color:var(--red);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.next .dd{font-size:clamp(22px,2.4vw,28px);color:var(--boardink)}
+.next h2{font-size:21px;margin:14px 0 2px;letter-spacing:-.02em}
+.next p{margin:0;color:var(--boardmute);font-size:15px}
+.next a{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;border-bottom:1px solid var(--red);padding-bottom:1px}
+.later{list-style:none;margin:0;padding:0;flex:1}
+.later li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid #2a2a2a;align-items:baseline;font-size:15px}
+.later .num{font-size:20px}
+.later .d{color:var(--boardmute);font-size:14px;white-space:nowrap}
+.board small{display:block;margin-top:14px;color:var(--boardmute);font-size:13px}
 
-  /* 배너 */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; padding-bottom:48px}
-  .card{position:relative; display:flex; flex-direction:column; background:var(--surface);
-        border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; text-decoration:none;
-        transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
-  a.card:hover{transform:translateY(-2px); border-color:#c9d4f3; box-shadow:0 10px 24px -12px rgba(31,79,209,.35)}
-  a.card:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
-  .card.is-wait{opacity:.78}
-  .band{height:96px; padding:18px 20px; display:flex; align-items:flex-end; justify-content:space-between; color:#fff}
-  .band .kind{font-size:12px; font-weight:600; letter-spacing:.3px; background:rgba(255,255,255,.18);
-              padding:3px 9px; border-radius:999px}
-  .band .mark{font-size:34px; font-weight:800; letter-spacing:-1px; opacity:.95; line-height:1}
-  .body{padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1}
-  .title-row{display:flex; align-items:center; gap:8px; justify-content:space-between}
-  .card h2{margin:0; font-size:18px; letter-spacing:-.3px}
-  .badge{flex:none; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px}
-  .badge.ok{background:var(--ok-soft); color:var(--ok)}
-  .badge.wait{background:var(--wait-soft); color:var(--wait)}
-  .desc{margin:0; color:var(--ink-2); font-size:14px}
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
-  .tags span{font-size:12px; color:var(--ink-2); background:var(--bg); border:1px solid var(--line);
-             padding:1px 8px; border-radius:6px}
-  .go{margin-top:auto; padding-top:10px; font-size:14px; font-weight:600; color:var(--brand)}
-  .card.is-wait .go{color:var(--ink-3)}
-  .empty{grid-column:1/-1; text-align:center; color:var(--ink-3); padding:48px 0}
+/* 도구 노선표 */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:18px;margin-bottom:8px}
+.sec-h h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;margin:0;line-height:1.2}
+.sec-h p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab b{font-weight:500;opacity:.55;margin-left:6px}
+#q{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:220px;min-height:40px}
+#q:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:var(--red)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,15em) 6em;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+a.row:hover .t{color:var(--red)}
+a.row:hover .go{color:var(--red);transform:translateX(4px)}
+a.row:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.mark{font-size:44px;line-height:1}
+.row .c{font-size:13px;color:var(--mute);margin-bottom:2px}
+.row .t{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.35;transition:color .15s}
+.row .s{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:44em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:2px 8px;background:var(--soft);color:var(--mute)}
+.go{font-weight:700;text-align:right;white-space:nowrap;transition:transform .15s,color .15s}
+.wait{color:var(--mute)}
+.wait .mark{color:var(--line)}
+.wait .go{font-weight:500;font-size:14px}
+.empty{padding:40px 0;color:var(--mute);border-bottom:1px solid var(--line)}
 
-  footer{border-top:1px solid var(--line); background:var(--surface); color:var(--ink-3); font-size:13px}
-  footer .wrap{padding-top:20px; padding-bottom:28px}
-  footer p{margin:0 0 4px}
+/* 신고 일정표 */
+.cal{background:var(--soft)}
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.ev{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .num{font-size:34px;line-height:1.05}
+.ev .wd{display:block;font-family:inherit;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:4px}
+.ev h3{margin:2px 0 0;font-size:17px;letter-spacing:-.01em}
+.ev p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.ev a{font-size:14px;font-weight:600;color:var(--red)}
+.ev.soon .num{color:var(--red)}
+.fixed{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:16px 0;border-bottom:3px solid var(--ink);font-size:15px}
+.fixed strong{font-size:17px}
+.note{color:var(--mute);font-size:13px;margin:16px 0 0}
 
-  @media (max-width:560px){
-    .hero{padding:28px 0 20px}
-    .hero h1{font-size:24px}
-    .search{flex:1 1 100%}
-    .grid{grid-template-columns:1fr}
-  }
-  @media (prefers-reduced-motion:reduce){ a.card{transition:none} a.card:hover{transform:none} }
+/* 꼬리말 */
+.foot{background:#0b0b0b;color:#cfcfcf;font-size:14px}
+.foot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+.foot .brand{color:#fff}
+.foot p{margin:0 0 6px;max-width:46em}
+
+@media(max-width:900px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:5.5em minmax(0,1fr) 5em;gap:16px}
+  .row .tags{display:none}
+  .mark{font-size:32px}
+  .sched{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .nav{gap:16px;font-size:14px}
+  .cats{display:none}
+  .lead{margin-bottom:0}
+  .row{grid-template-columns:minmax(0,1fr) auto;padding:18px 0}
+  .row .mark{display:none}
+  #q{width:100%}
+  .ctrl{width:100%}
+  .foot .in{grid-template-columns:minmax(0,1fr)}
+  .later li{grid-template-columns:4.6em minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){.go,.row .t{transition:none}a.row:hover .go{transform:none}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <div class="logo" aria-hidden="true">세</div>
-    <div class="site-name">세무회계 도구 모음</div>
+<header class="band top">
+  <div class="in">
+    <a class="brand" href="#"><i></i>세무회계 도구</a>
+    <nav class="nav"><a href="#tools">도구</a><a href="#schedule">신고 일정</a></nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1>신고서 작성기와 계산기를 한곳에서</h1>
-    <p>배너를 누르면 해당 도구가 새 탭에서 열립니다.</p>
-  </section>
-
-  <div class="toolbar">
-    <div class="tabs" id="tabs" role="group" aria-label="분류"></div>
-    <label class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="도구 이름으로 찾기" aria-label="도구 검색">
-    </label>
+<section class="band hero">
+  <div class="in">
+    <div>
+      <h1>신고서 작성부터<br>급여·판정까지,<br>실무 도구를 한곳에</h1>
+      <p class="lead">법인세 신고서 작성기, 실수령액 역산 계산기, 장부·일용직 판정 도구를 모았습니다. 설치 없이 브라우저에서 바로 엽니다.</p>
+      <div class="cats" id="cats"></div>
+    </div>
+    <aside class="board" aria-label="다가오는 신고 기한">
+      <div class="board-h"><span>다가오는 신고 기한</span><span id="today"></span></div>
+      <div class="next" id="next"></div>
+      <ul class="later" id="later"></ul>
+      <small>토·일요일 기한은 다음 월요일로 옮겨 표시합니다. 공휴일은 국세청 세무일정에서 확인하세요.</small>
+    </aside>
   </div>
+</section>
 
-  <div class="grid" id="grid"></div>
-</main>
+<section class="band" id="tools">
+  <div class="in">
+    <div class="sec-h">
+      <div><h2>도구</h2><p id="count"></p></div>
+      <div class="ctrl">
+        <div id="tabs" class="ctrl" role="group" aria-label="분류"></div>
+        <input id="q" type="search" placeholder="도구 찾기" aria-label="도구 검색">
+      </div>
+    </div>
+    <div id="list"></div>
+  </div>
+</section>
 
-<footer>
-  <div class="wrap">
-    <p>이 사이트의 도구는 실무 참고용입니다. 실제 신고 전에는 홈택스 서식과 관련 법령을 확인하세요.</p>
-    <p>© <span id="year"></span> 세무회계 도구 모음</p>
+<section class="band cal" id="schedule">
+  <div class="in">
+    <div class="sec-h"><div><h2>신고 일정</h2><p>앞으로 다가오는 주요 세목의 신고·납부 기한입니다.</p></div></div>
+    <div class="fixed"><strong>매월 10일</strong><span>원천세 신고·납부 (전월 지급분, 반기납부자는 1월·7월)</span></div>
+    <div class="sched" id="sched"></div>
+    <p class="note">12월 결산 법인과 일반적인 개인사업자 기준입니다. 결산월, 성실신고확인 대상 여부, 공휴일에 따라 기한이 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="in">
+    <div><div class="brand"><i style="width:14px;height:14px;background:var(--red);display:block"></i>세무회계 도구</div></div>
+    <div>
+      <p>이 사이트의 도구와 일정은 실무 참고용이며 세무 자문이 아닙니다. 실제 신고 전에는 홈택스 서식과 관련 법령을 확인하세요.</p>
+      <p>© <span id="year"></span> 세무회계 도구</p>
+    </div>
   </div>
 </footer>
 
 <script>
+{
 /* ──────────────────────────────────────────────────────────────
-   배너 목록 — 새 도구를 만들면 여기에 객체 하나를 추가하면 됩니다.
-   title  : 배너 제목
-   desc   : 한두 줄 설명
-   cat    : 분류 이름 (CATEGORIES에 있는 이름 중 하나)
-   url    : 열 주소. 비워 두면("") '준비 중'으로 표시되고 눌리지 않습니다.
-   mark   : 배너 색 띠에 크게 들어갈 글자 (예: "법인", "VAT")
-   color  : 배너 색 띠 색상 (CSS 색)
-   tags   : 작은 꼬리표들 (선택)
+   도구 목록 — 새 도구를 만들면 객체 하나를 추가합니다.
+   id    : 짧은 영문 이름 (신고 일정에서 이 도구를 가리킬 때 사용)
+   title : 도구 이름          desc : 한두 줄 설명
+   cat   : CATEGORIES 중 하나  mark : 왼쪽에 크게 들어갈 두세 글자
+   url   : 주소. 비워 두면("") '준비 중'으로 표시되고 눌리지 않습니다.
+   tags  : 작은 꼬리표 (선택)
    ────────────────────────────────────────────────────────────── */
 const CATEGORIES = ["신고서·장부", "계산기", "판정", "조회·상담"];
 
 const TOOLS = [
-  {
-    title: "법인세 과세표준 및 세액신고서 작성기",
-    desc:  "각 사업연도 소득, 과세표준을 단계별로 입력하고 엑셀과 대조해 법인세 신고서 서식을 채웁니다.",
-    cat:   "신고서·장부",
-    url:   "https://corp-tax-singo.vercel.app",
-    mark:  "법인",
-    color: "linear-gradient(135deg,#1f4fd1,#3b7bff)",
-    tags:  ["법인세", "엑셀 불러오기", "서식 인쇄"]
-  },
-  {
-    title: "Net 급여 계산기",
-    desc:  "받고 싶은 세후 실수령액을 넣으면 4대보험·소득세·지방소득세를 거꾸로 더해 필요한 세전 급여를 찾아줍니다.",
-    cat:   "계산기",
-    url:   "https://net-salary-calculator-opal.vercel.app",
-    mark:  "NET",
-    color: "linear-gradient(135deg,#c2551b,#ec7a3c)",
-    tags:  ["4대보험", "간이세액표", "두루누리"]
-  },
-  {
-    title: "장부 의무 판정기",
-    desc:  "업종과 직전 연도 수입금액으로 복식부기의무, 단순경비율 적용, 성실신고확인 대상 여부를 판정합니다.",
-    cat:   "판정",
-    url:   "https://bookkeeping-duty-checker.vercel.app",
-    mark:  "장부",
-    color: "linear-gradient(135deg,#0e7c66,#21a786)",
-    tags:  ["복식부기", "성실신고확인", "종합소득세"]
-  },
-  {
-    title: "일용직 판정 도구",
-    desc:  "엑셀 근무 자료를 끌어다 놓으면 사람별 근무기간을 계산해 일용직 여부와 일용근로 소득세를 확인합니다.",
-    cat:   "판정",
-    url:   "https://ilyongjik-check.vercel.app",
-    mark:  "일용",
-    color: "linear-gradient(135deg,#0b6e8a,#1fa3c4)",
-    tags:  ["일용근로소득", "엑셀 불러오기", "원천세"]
-  },
-  {
-    title: "연말정산 도우미",
-    desc:  "국세청 연말정산 안내 자료를 바탕으로 공제 질문에 답하고, 공제 체크리스트와 자료 검색을 제공합니다.",
-    cat:   "조회·상담",
-    url:   "https://yearend-teal.vercel.app",
-    mark:  "연말",
-    color: "linear-gradient(135deg,#7a3fd1,#a06bff)",
-    tags:  ["연말정산", "상담", "체크리스트"]
-  },
-  {
-    title: "기업 재무정보 조회",
-    desc:  "기업명을 검색해 요약재무제표, 재무상태표, 주식발행정보를 확인합니다.",
-    cat:   "조회·상담",
-    url:   "https://financial-three-theta.vercel.app",
-    mark:  "재무",
-    color: "linear-gradient(135deg,#33415c,#5c6b8a)",
-    tags:  ["재무제표", "공공데이터"]
-  },
-  // ↓ 배포는 됐지만 아직 '준비 중입니다' 화면인 도구. 완성되면 url 줄의 주석을 풀어 넣으세요.
-  {
-    title: "급여대장",
-    desc:  "준비 중인 도구입니다.",
-    cat:   "신고서·장부",
-    url:   "",   // https://payroll-ledger-theta.vercel.app
-    mark:  "급여",
-    color: "linear-gradient(135deg,#8a6a1f,#c49a32)",
-    tags:  ["급여"]
-  },
-  {
-    title: "연말정산",
-    desc:  "준비 중인 도구입니다.",
-    cat:   "신고서·장부",
-    url:   "",   // https://year-end-tax-mocha.vercel.app
-    mark:  "정산",
-    color: "linear-gradient(135deg,#9a2f5a,#d0548a)",
-    tags:  ["연말정산"]
-  }
+  { id:"corp", title:"법인세 과세표준 및 세액신고서 작성기", cat:"신고서·장부", mark:"법인",
+    desc:"각 사업연도 소득과 과세표준을 단계별로 입력하고 엑셀과 대조해 법인세 신고서 서식을 채웁니다.",
+    url:"https://corp-tax-singo.vercel.app", tags:["법인세","엑셀 대조","서식 인쇄"] },
+  { id:"net", title:"Net 급여 계산기", cat:"계산기", mark:"NET",
+    desc:"목표 실수령액을 넣으면 4대보험·소득세·지방소득세를 거꾸로 더해 필요한 세전 급여를 찾습니다.",
+    url:"https://net-salary-calculator-opal.vercel.app", tags:["4대보험","간이세액표","두루누리"] },
+  { id:"books", title:"장부 의무 판정기", cat:"판정", mark:"장부",
+    desc:"업종과 직전 연도 수입금액으로 복식부기의무, 단순경비율 적용, 성실신고확인 대상 여부를 판정합니다.",
+    url:"https://bookkeeping-duty-checker.vercel.app", tags:["복식부기","성실신고확인"] },
+  { id:"daily", title:"일용직 판정 도구", cat:"판정", mark:"일용",
+    desc:"엑셀 근무 자료로 사람별 근무기간을 계산해 일용직 여부와 일용근로 소득세를 확인합니다.",
+    url:"https://ilyongjik-check.vercel.app", tags:["일용근로소득","원천세"] },
+  { id:"yearend", title:"연말정산 도우미", cat:"조회·상담", mark:"연말",
+    desc:"국세청 연말정산 안내 자료를 바탕으로 공제 질문에 답하고 공제 체크리스트와 자료 검색을 제공합니다.",
+    url:"https://yearend-teal.vercel.app", tags:["연말정산","공제"] },
+  { id:"fin", title:"기업 재무정보 조회", cat:"조회·상담", mark:"재무",
+    desc:"기업명을 검색해 요약재무제표, 재무상태표, 주식발행정보를 확인합니다.",
+    url:"https://financial-three-theta.vercel.app", tags:["재무제표","공공데이터"] },
+  // 배포는 됐지만 아직 '준비 중입니다' 화면인 도구. 완성되면 url 주석을 풀어 넣으세요.
+  { id:"payroll", title:"급여대장", cat:"신고서·장부", mark:"급여",
+    desc:"준비 중인 도구입니다.", url:"" /* https://payroll-ledger-theta.vercel.app */, tags:[] },
+  { id:"yet", title:"연말정산", cat:"신고서·장부", mark:"정산",
+    desc:"준비 중인 도구입니다.", url:"" /* https://year-end-tax-mocha.vercel.app */, tags:[] }
 ];
-/* ──────────────────────────────────────────────────────────── */
 
-const $grid = document.getElementById("grid");
-const $tabs = document.getElementById("tabs");
-const $q = document.getElementById("q");
+/* 해마다 돌아오는 신고 기한 (월, 일). tool은 관련 도구 id */
+const ANNUAL = [
+  { m:1,  d:25, t:"부가가치세 2기 확정신고",   s:"전년 7~12월분 · 간이과세자는 전년 1~12월분" },
+  { m:2,  d:10, t:"면세사업자 사업장현황신고", s:"전년 수입금액·시설현황" },
+  { m:3,  d:10, t:"근로소득 지급명세서 제출",   s:"연말정산 결과 · 2월분 원천세와 함께", tool:"yearend" },
+  { m:3,  d:31, t:"법인세 신고·납부",           s:"12월 결산 법인", tool:"corp" },
+  { m:4,  d:25, t:"부가가치세 1기 예정신고",   s:"1~3월분 · 법인" },
+  { m:4,  d:30, t:"법인지방소득세 신고",        s:"12월 결산 법인" },
+  { m:5,  d:31, t:"종합소득세 신고·납부",       s:"전년 귀속 · 성실신고확인 대상은 6월 30일", tool:"books" },
+  { m:7,  d:25, t:"부가가치세 1기 확정신고",   s:"1~6월분 · 법인·일반과세 개인" },
+  { m:8,  d:31, t:"법인세 중간예납",            s:"12월 결산 법인 · 상반기분", tool:"corp" },
+  { m:10, d:25, t:"부가가치세 2기 예정신고",   s:"7~9월분 · 법인" },
+  { m:11, d:30, t:"종합소득세 중간예납 납부",   s:"고지서 납부 · 개인사업자" }
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+const WD = ["일","월","화","수","목","금","토"];
+
+/* 날짜 */
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const workday = d => { while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return d; };
+const md = d => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`;
+const dday = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? "오늘" : `D-${n}`; };
+
+const events = [];
+for (const y of [today.getFullYear(), today.getFullYear() + 1])
+  for (const e of ANNUAL) events.push({ ...e, date: workday(new Date(y, e.m - 1, e.d)) });
+const upcoming = events.filter(e => e.date >= today).sort((a, b) => a.date - b.date);
+
+let wh = workday(new Date(today.getFullYear(), today.getMonth(), 10));
+if (wh < today) wh = workday(new Date(today.getFullYear(), today.getMonth() + 1, 10));
+const prevMonth = new Date(wh.getFullYear(), wh.getMonth() - 1, 1).getMonth() + 1;
+const withholding = { t:"원천세 신고·납부", s:`${prevMonth}월 지급분 · 매월 10일`, tool:"net", date: wh };
+const board = [withholding, ...upcoming].sort((a, b) => a.date - b.date);
+
+const toolLink = (id, cls = "") => { const t = byId[id]; return t && t.url ? `<a class="${cls}" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)} 열기 →</a>` : ""; };
+
+$("today").textContent = `${today.getFullYear()}. ${today.getMonth() + 1}. ${today.getDate()}. (${WD[today.getDay()]})`;
+const n0 = board[0];
+$("next").innerHTML = `
+  <div class="date num">${md(n0.date)}<span class="dd num">${dday(n0.date)}</span></div>
+  <h2>${esc(n0.t)}</h2><p>${esc(n0.s)}</p>${toolLink(n0.tool)}`;
+$("later").innerHTML = board.slice(1, 5).map(e => `
+  <li><span class="num">${md(e.date)}</span><span>${esc(e.t)}</span><span class="d">${dday(e.date)}</span></li>`).join("");
+
+$("sched").innerHTML = upcoming.slice(0, 8).map(e => {
+  const soon = (e.date - today) / 864e5 <= 30;
+  return `<div class="ev${soon ? " soon" : ""}">
+    <div class="num">${md(e.date)}<span class="wd">${e.date.getFullYear()} · ${WD[e.date.getDay()]}요일</span></div>
+    <div><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p>${e.tool ? `<p>${toolLink(e.tool)}</p>` : ""}</div>
+  </div>`;
+}).join("");
+
+/* 도구 목록 */
 let current = "전체";
+const ready = TOOLS.filter(t => t.url).length;
+$("count").textContent = `바로 쓸 수 있는 도구 ${ready}개, 준비 중 ${TOOLS.length - ready}개`;
 
-function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+$("cats").innerHTML = CATEGORIES.map(c => `
+  <a href="#tools" data-cat="${esc(c)}">${esc(c)}<span class="num">${TOOLS.filter(t => t.cat === c).length}</span></a>`).join("");
 
-function renderTabs(){
-  const names = ["전체", ...CATEGORIES];
-  $tabs.innerHTML = names.map(n => {
-    const count = n === "전체" ? TOOLS.length : TOOLS.filter(t => t.cat === n).length;
-    return `<button class="tab" type="button" data-cat="${esc(n)}" aria-pressed="${n === current}">${esc(n)}<span class="n">${count}</span></button>`;
+function renderTabs() {
+  $("tabs").innerHTML = ["전체", ...CATEGORIES].map(c => {
+    const n = c === "전체" ? TOOLS.length : TOOLS.filter(t => t.cat === c).length;
+    return `<button class="tab" type="button" data-cat="${esc(c)}" aria-pressed="${c === current}">${esc(c)}<b>${n}</b></button>`;
   }).join("");
 }
 
-function card(t){
-  const ready = !!t.url;
-  const tag = ready ? "a" : "div";
-  const attrs = ready
-    ? `href="${esc(t.url)}" target="_blank" rel="noopener"`
-    : `aria-disabled="true"`;
-  return `
-  <${tag} class="card${ready ? "" : " is-wait"}" ${attrs}>
-    <div class="band" style="background:${esc(t.color || "var(--brand)")}">
-      <span class="kind">${esc(t.cat)}</span>
-      <span class="mark">${esc(t.mark || "")}</span>
-    </div>
-    <div class="body">
-      <div class="title-row">
-        <h2>${esc(t.title)}</h2>
-        <span class="badge ${ready ? "ok" : "wait"}">${ready ? "사용 가능" : "준비 중"}</span>
-      </div>
-      <p class="desc">${esc(t.desc)}</p>
-      ${t.tags && t.tags.length ? `<div class="tags">${t.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      <div class="go">${ready ? "열기 →" : "곧 공개됩니다"}</div>
-    </div>
+function row(t) {
+  const on = !!t.url;
+  const tag = on ? "a" : "div";
+  const attr = on ? `href="${esc(t.url)}" target="_blank" rel="noopener"` : `aria-disabled="true"`;
+  return `<${tag} class="row${on ? "" : " wait"}" ${attr}>
+    <div class="mark num">${esc(t.mark)}</div>
+    <div><div class="c">${esc(t.cat)}</div><div class="t">${esc(t.title)}</div><p class="s">${esc(t.desc)}</p></div>
+    <div class="tags">${(t.tags || []).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    <div class="go">${on ? "열기 →" : "준비 중"}</div>
   </${tag}>`;
 }
 
-function render(){
-  const q = $q.value.trim().toLowerCase();
+function render() {
+  const q = $("q").value.trim().toLowerCase();
   const list = TOOLS
     .filter(t => current === "전체" || t.cat === current)
-    .filter(t => !q || [t.title, t.desc, ...(t.tags || [])].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (!!b.url) - (!!a.url));   // 사용 가능한 도구를 앞에
-  $grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">찾는 도구가 없습니다.</div>`;
+    .filter(t => !q || [t.title, t.desc, t.cat, ...(t.tags || [])].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (!!b.url) - (!!a.url));
+  $("list").innerHTML = list.length ? list.map(row).join("") : `<div class="empty">찾는 도구가 없습니다. 검색어를 바꾸거나 '전체'를 눌러 보세요.</div>`;
 }
 
-$tabs.addEventListener("click", e => {
-  const b = e.target.closest(".tab"); if (!b) return;
-  current = b.dataset.cat; renderTabs(); render();
-});
-$q.addEventListener("input", render);
-document.getElementById("year").textContent = new Date().getFullYear();
-
+const pick = c => { current = c; renderTabs(); render(); };
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) pick(b.dataset.cat); });
+$("cats").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { $("q").value = ""; pick(a.dataset.cat); } });
+$("q").addEventListener("input", render);
+$("year").textContent = today.getFullYear();
 renderTabs(); render();
+}
 </script>
 </body>
 </html>
