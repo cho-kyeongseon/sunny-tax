@@ -124,51 +124,87 @@
    배너 목록 — 새 도구를 만들면 여기에 객체 하나를 추가하면 됩니다.
    title  : 배너 제목
    desc   : 한두 줄 설명
-   cat    : "신고서" 또는 "계산기" (CATEGORIES에 있는 이름)
+   cat    : 분류 이름 (CATEGORIES에 있는 이름 중 하나)
    url    : 열 주소. 비워 두면("") '준비 중'으로 표시되고 눌리지 않습니다.
    mark   : 배너 색 띠에 크게 들어갈 글자 (예: "법인", "VAT")
    color  : 배너 색 띠 색상 (CSS 색)
    tags   : 작은 꼬리표들 (선택)
    ────────────────────────────────────────────────────────────── */
-const CATEGORIES = ["신고서", "계산기"];
+const CATEGORIES = ["신고서·장부", "계산기", "판정", "조회·상담"];
 
 const TOOLS = [
   {
     title: "법인세 과세표준 및 세액신고서 작성기",
     desc:  "각 사업연도 소득, 과세표준을 단계별로 입력하고 엑셀과 대조해 법인세 신고서 서식을 채웁니다.",
-    cat:   "신고서",
+    cat:   "신고서·장부",
     url:   "https://corp-tax-singo.vercel.app",
     mark:  "법인",
     color: "linear-gradient(135deg,#1f4fd1,#3b7bff)",
     tags:  ["법인세", "엑셀 불러오기", "서식 인쇄"]
   },
-  // ↓ 아래는 자리 표시용 예시입니다. 실제 도구가 생기면 url을 채우거나, 필요 없으면 지우세요.
   {
-    title: "부가가치세 신고서 작성기",
-    desc:  "매출·매입세액을 정리해 부가가치세 신고서를 작성합니다.",
-    cat:   "신고서",
-    url:   "",
-    mark:  "VAT",
-    color: "linear-gradient(135deg,#0e7c66,#21a786)",
-    tags:  ["부가가치세"]
-  },
-  {
-    title: "종합소득세 신고서 작성기",
-    desc:  "사업·근로·기타소득을 합산해 종합소득세 신고서를 작성합니다.",
-    cat:   "신고서",
-    url:   "",
-    mark:  "종소",
-    color: "linear-gradient(135deg,#7a3fd1,#a06bff)",
-    tags:  ["종합소득세"]
-  },
-  {
-    title: "간단 세액 계산기",
-    desc:  "과세표준을 넣으면 세율 구간에 따라 산출세액을 바로 계산합니다.",
+    title: "Net 급여 계산기",
+    desc:  "받고 싶은 세후 실수령액을 넣으면 4대보험·소득세·지방소득세를 거꾸로 더해 필요한 세전 급여를 찾아줍니다.",
     cat:   "계산기",
-    url:   "",
-    mark:  "%",
+    url:   "https://net-salary-calculator-opal.vercel.app",
+    mark:  "NET",
     color: "linear-gradient(135deg,#c2551b,#ec7a3c)",
-    tags:  ["세율표"]
+    tags:  ["4대보험", "간이세액표", "두루누리"]
+  },
+  {
+    title: "장부 의무 판정기",
+    desc:  "업종과 직전 연도 수입금액으로 복식부기의무, 단순경비율 적용, 성실신고확인 대상 여부를 판정합니다.",
+    cat:   "판정",
+    url:   "https://bookkeeping-duty-checker.vercel.app",
+    mark:  "장부",
+    color: "linear-gradient(135deg,#0e7c66,#21a786)",
+    tags:  ["복식부기", "성실신고확인", "종합소득세"]
+  },
+  {
+    title: "일용직 판정 도구",
+    desc:  "엑셀 근무 자료를 끌어다 놓으면 사람별 근무기간을 계산해 일용직 여부와 일용근로 소득세를 확인합니다.",
+    cat:   "판정",
+    url:   "https://ilyongjik-check.vercel.app",
+    mark:  "일용",
+    color: "linear-gradient(135deg,#0b6e8a,#1fa3c4)",
+    tags:  ["일용근로소득", "엑셀 불러오기", "원천세"]
+  },
+  {
+    title: "연말정산 도우미",
+    desc:  "국세청 연말정산 안내 자료를 바탕으로 공제 질문에 답하고, 공제 체크리스트와 자료 검색을 제공합니다.",
+    cat:   "조회·상담",
+    url:   "https://yearend-teal.vercel.app",
+    mark:  "연말",
+    color: "linear-gradient(135deg,#7a3fd1,#a06bff)",
+    tags:  ["연말정산", "상담", "체크리스트"]
+  },
+  {
+    title: "기업 재무정보 조회",
+    desc:  "기업명을 검색해 요약재무제표, 재무상태표, 주식발행정보를 확인합니다.",
+    cat:   "조회·상담",
+    url:   "https://financial-three-theta.vercel.app",
+    mark:  "재무",
+    color: "linear-gradient(135deg,#33415c,#5c6b8a)",
+    tags:  ["재무제표", "공공데이터"]
+  },
+  // ↓ 배포는 됐지만 아직 '준비 중입니다' 화면인 도구. 완성되면 url 줄의 주석을 풀어 넣으세요.
+  {
+    title: "급여대장",
+    desc:  "준비 중인 도구입니다.",
+    cat:   "신고서·장부",
+    url:   "",   // https://payroll-ledger-theta.vercel.app
+    mark:  "급여",
+    color: "linear-gradient(135deg,#8a6a1f,#c49a32)",
+    tags:  ["급여"]
+  },
+  {
+    title: "연말정산",
+    desc:  "준비 중인 도구입니다.",
+    cat:   "신고서·장부",
+    url:   "",   // https://year-end-tax-mocha.vercel.app
+    mark:  "정산",
+    color: "linear-gradient(135deg,#9a2f5a,#d0548a)",
+    tags:  ["연말정산"]
   }
 ];
 /* ──────────────────────────────────────────────────────────── */
