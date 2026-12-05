@@ -173,7 +173,7 @@ a.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
     <div>
       <p class="eyebrow">TAX &amp; ACCOUNTING WORKBENCH</p>
       <h1>신고서 작성부터<br>급여·판정까지,<br>실무 도구를 한곳에</h1>
-      <p class="lead">법인세 신고서 작성기, 실수령액 역산 계산기, 장부·일용직 판정 도구를 모았습니다. 설치 없이 브라우저에서 바로 엽니다.</p>
+      <p class="lead">법인세·종합소득세 신고서 작성기, 산출세액·실수령액 계산기, 장부·일용직 판정 도구를 모았습니다. 설치 없이 브라우저에서 바로 엽니다.</p>
       <div class="cats" id="cats"></div>
     </div>
     <aside class="board" aria-label="다가오는 신고 기한">
@@ -238,6 +238,12 @@ const TOOLS = [
   { id:"corp", tab:"forms", sub:"법인세", title:"법인세 과세표준 및 세액신고서 작성기", mark:"법인",
     desc:"각 사업연도 소득과 과세표준을 단계별로 입력하고 엑셀과 대조해 법인세 신고서 서식을 채웁니다.",
     url:"https://corp-tax-singo.vercel.app", tags:["법인세","엑셀 대조","서식 인쇄"] },
+  { id:"jongso", tab:"forms", sub:"종합소득세", title:"종합소득세 신고서 작성기", mark:"종소",
+    desc:"개인사업자 종합소득세를 장부 의무 판정부터 단계별로 판단·작성하고, 거래처 요청자료 체크리스트와 신고서 인쇄까지 이어집니다.",
+    url:"https://jongsose-singo-builder.vercel.app", tags:["종합소득세","요청자료 체크","서식 인쇄"] },
+  { id:"itcalc", tab:"calc", sub:"종합소득세", title:"종합소득세 산출세액 계산기", mark:"세율",
+    desc:"과세표준을 넣으면 기본세율 구간과 누진공제로 산출세액을 계산합니다. 같은 계산을 하는 엑셀 파일도 내려받을 수 있습니다.",
+    url:"https://income-tax-calculator-sigma-inky.vercel.app", tags:["기본세율","누진공제","엑셀"] },
   { id:"net", tab:"calc", sub:"급여", title:"Net 급여 계산기", mark:"NET",
     desc:"목표 실수령액을 넣으면 4대보험·소득세·지방소득세를 거꾸로 더해 필요한 세전 급여를 찾습니다.",
     url:"https://net-salary-calculator-opal.vercel.app", tags:["4대보험","간이세액표","두루누리"] },
@@ -268,7 +274,7 @@ const ANNUAL = [
   { m:3,  d:31, t:"법인세 신고·납부",           s:"12월 결산 법인", tool:"corp" },
   { m:4,  d:25, t:"부가가치세 1기 예정신고",   s:"1~3월분 · 법인" },
   { m:4,  d:30, t:"법인지방소득세 신고",        s:"12월 결산 법인" },
-  { m:5,  d:31, t:"종합소득세 신고·납부",       s:"전년 귀속 · 성실신고확인 대상은 6월 30일", tool:"books" },
+  { m:5,  d:31, t:"종합소득세 신고·납부",       s:"전년 귀속 · 성실신고확인 대상은 6월 30일", tool:"jongso" },
   { m:7,  d:25, t:"부가가치세 1기 확정신고",   s:"1~6월분 · 법인·일반과세 개인" },
   { m:8,  d:31, t:"법인세 중간예납",            s:"12월 결산 법인 · 상반기분", tool:"corp" },
   { m:10, d:25, t:"부가가치세 2기 예정신고",   s:"7~9월분 · 법인" },
