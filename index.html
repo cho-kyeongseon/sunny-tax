@@ -45,12 +45,16 @@ b,strong{font-weight:500}
 .hero h1{font-size:clamp(32px,4.4vw,46px);line-height:1.3;letter-spacing:.04em;margin:0 0 20px;font-weight:300}
 .lead{font-size:16px;color:var(--mute);max-width:34em;margin:0 0 32px}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.cats a{display:flex;justify-content:space-between;align-items:baseline;padding:15px 4px;border-bottom:1px solid var(--line);letter-spacing:.06em}
-.cats a{padding-inline:16px}
-.cats a:first-child{padding-left:4px}
-.cats a+a{border-left:1px solid var(--line)}
-.cats a:hover{color:var(--mute)}
-.cats .num{font-size:20px}
+.cats button{font:inherit;font-size:18px;letter-spacing:.06em;color:var(--ink);background:var(--bg);border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px;min-height:96px}
+.cats button+button{border-left:1px solid var(--line)}
+.cats .en{font-size:12px;letter-spacing:.24em;color:var(--mute)}
+.cats .row2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%}
+.cats .num{font-size:22px}
+.cats .arrow{font-size:13px;letter-spacing:.1em;color:var(--mute)}
+.cats button:hover{background:var(--soft)}
+.cats button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.cats button[aria-expanded=true] .en,.cats button[aria-expanded=true] .arrow{color:var(--boardmute)}
+.cats button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .board{background:var(--board);color:var(--boardink);padding:28px clamp(20px,3vw,36px);display:flex;flex-direction:column}
 .board-h{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.2em;color:var(--boardmute);border-bottom:1px solid var(--boardline);padding-bottom:12px}
@@ -114,25 +118,17 @@ a.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .foot .brand{color:var(--ink)}
 .foot p{margin:0 0 6px;max-width:46em}
 
-/* 왼쪽 탭 + 오른쪽 패널 */
-.work{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:start}
-.side{position:sticky;top:24px;display:flex;flex-direction:column;border-top:1px solid var(--ink)}
-.side button{font:inherit;font-size:17px;letter-spacing:.06em;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;padding:16px 14px 16px 16px;min-height:64px;cursor:pointer;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.side button .en{display:block;font-size:12px;letter-spacing:.24em;margin-bottom:2px}
-.side button .num{font-size:15px}
-.side button:hover{color:var(--ink)}
-.side button[aria-selected=true]{color:var(--ink);border-left-color:var(--ink);background:var(--soft);font-weight:400}
-.side button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.panel .sec-h{padding-top:18px}
+/* 펼쳐지는 목록 */
+#work{border-top:1px solid var(--line)}
+#work[hidden]{display:none}
 .panel[hidden]{display:none}
-#q{align-self:end}
-@media(max-width:900px){
-  .work{grid-template-columns:minmax(0,1fr);gap:20px}
-  .side{position:sticky;top:0;z-index:2;background:var(--bg);flex-direction:row;overflow-x:auto;border-top:0;border-bottom:1px solid var(--line)}
-  .side button{flex:1 0 auto;min-height:52px;border-bottom:2px solid transparent;border-left:0;padding:10px 14px;font-size:16px}
-  .side button .en{display:none}
-  .side button[aria-selected=true]{border-bottom-color:var(--ink);background:none}
-}
+.panel .sec-h{border-top:0;padding-top:0}
+.close{font:inherit;font-size:14px;letter-spacing:.12em;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.close:hover{border-color:var(--ink)}
+.tools-ctrl{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#work:not([hidden]) .in{animation:open .25s ease-out}
+@media(prefers-reduced-motion:reduce){#work:not([hidden]) .in{animation:none}}
 
 @media(max-width:900px){
   .hero .in{grid-template-columns:minmax(0,1fr)}
@@ -145,8 +141,15 @@ a.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .strip{letter-spacing:.14em}
   .brand{letter-spacing:.1em}
   .nav{gap:16px;letter-spacing:.06em}
-  .cats{display:none}
-  .lead{margin-bottom:0}
+  .cats button{padding:12px 10px 14px;min-height:84px;font-size:16px}
+  .cats .row2{flex-direction:column;align-items:flex-start;gap:2px}
+  .cats .row2>span{white-space:nowrap}
+  .cats .num{font-size:20px}
+  .tools-ctrl,#q{width:100%}
+  #q{flex:1}
+  .cats .en{display:none}
+  .cats .arrow{display:none}
+  .lead{margin-bottom:28px}
   .row{grid-template-columns:minmax(0,1fr) auto;padding:18px 0}
   .row .mark{display:none}
   .sec-h h2{letter-spacing:.12em}
@@ -174,7 +177,7 @@ a.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
       <p class="eyebrow">TAX &amp; ACCOUNTING WORKBENCH</p>
       <h1>신고서 작성부터<br>급여·판정까지,<br>실무 도구를 한곳에</h1>
       <p class="lead">법인세·종합소득세 신고서 작성기, 산출세액·실수령액 계산기, 장부·일용직 판정 도구를 모았습니다. 설치 없이 브라우저에서 바로 엽니다.</p>
-      <div class="cats" id="cats"></div>
+      <div class="cats" id="cats" aria-label="메뉴"></div>
     </div>
     <aside class="board" aria-label="다가오는 신고 기한">
       <div class="board-h"><span>다가오는 신고 기한</span><span id="today"></span></div>
@@ -185,20 +188,19 @@ a.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   </div>
 </section>
 
-<section class="band" id="work">
-  <div class="in work">
-    <div class="side" id="side" role="tablist" aria-orientation="vertical" aria-label="메뉴"></div>
+<section class="band" id="work" hidden>
+  <div class="in">
 
-    <div class="panel" id="p-tools" role="tabpanel">
+    <div class="panel" id="p-tools">
       <div class="sec-h">
         <div><p class="eyebrow" id="t-en"></p><h2 id="t-ko"></h2><p id="count"></p></div>
-        <input id="q" type="search" placeholder="이 목록에서 찾기" aria-label="목록 검색">
+        <div class="tools-ctrl"><input id="q" type="search" placeholder="이 목록에서 찾기" aria-label="목록 검색"><button class="close" type="button">접기 ↑</button></div>
       </div>
       <div id="list"></div>
     </div>
 
-    <div class="panel" id="p-cal" role="tabpanel" hidden>
-      <div class="sec-h"><div><p class="eyebrow">TAX CALENDAR</p><h2>신고 일정</h2><p>앞으로 다가오는 주요 세목의 신고·납부 기한입니다.</p></div></div>
+    <div class="panel" id="p-cal" hidden>
+      <div class="sec-h"><div><p class="eyebrow">TAX CALENDAR</p><h2>신고 일정</h2><p>앞으로 다가오는 주요 세목의 신고·납부 기한입니다.</p></div><button class="close" type="button">접기 ↑</button></div>
       <div class="fixed"><strong>매월 10일</strong><span>원천세 신고·납부 (전월 지급분, 반기납부자는 1월·7월)</span></div>
       <div class="sched" id="sched"></div>
       <p class="note">12월 결산 법인과 일반적인 개인사업자 기준입니다. 결산월, 성실신고확인 대상 여부, 공휴일에 따라 기한이 달라질 수 있습니다.</p>
@@ -238,7 +240,7 @@ const TOOLS = [
   { id:"corp", tab:"forms", sub:"법인세", title:"법인세 과세표준 및 세액신고서 작성기", mark:"법인",
     desc:"각 사업연도 소득과 과세표준을 단계별로 입력하고 엑셀과 대조해 법인세 신고서 서식을 채웁니다.",
     url:"https://corp-tax-singo.vercel.app", tags:["법인세","엑셀 대조","서식 인쇄"] },
-  { id:"jongso", tab:"forms", sub:"종합소득세", title:"종합소득세 신고서 작성기", mark:"종소",
+  { id:"jongso", tab:"forms", sub:"종합소득세", title:"종합소득세 신고서 작성기", mark:"개인",
     desc:"개인사업자 종합소득세를 장부 의무 판정부터 단계별로 판단·작성하고, 거래처 요청자료 체크리스트와 신고서 인쇄까지 이어집니다.",
     url:"https://jongsose-singo-builder.vercel.app", tags:["종합소득세","요청자료 체크","서식 인쇄"] },
   { id:"itcalc", tab:"calc", sub:"종합소득세", title:"종합소득세 산출세액 계산기", mark:"세율",
@@ -328,17 +330,16 @@ $("sched").innerHTML = upcoming.slice(0, 8).map(e => {
   </div>`;
 }).join("");
 
-/* 왼쪽 탭 */
-const countOf = id => id === "cal" ? dday(board[0].date) : TOOLS.filter(t => t.tab === id).length;
-let current = "forms";
-
-$("side").innerHTML = TABS.map(t => `
-  <button type="button" role="tab" id="tab-${t.id}" data-tab="${t.id}" aria-controls="${t.id === "cal" ? "p-cal" : "p-tools"}">
-    <span><span class="en">${esc(t.en)}</span>${esc(t.ko)}</span><span class="num">${esc(countOf(t.id))}</span>
-  </button>`).join("");
+/* 메뉴 — 누르면 아래에 목록이 펼쳐짐 */
+const countOf = id => id === "cal" ? dday(board[0].date) : `${TOOLS.filter(t => t.tab === id).length}개`;
+let current = null;   // 펼쳐진 메뉴 (없으면 null)
 
 $("cats").innerHTML = TABS.map(t => `
-  <a href="#work" data-tab="${t.id}">${esc(t.ko)}<span class="num">${esc(countOf(t.id))}</span></a>`).join("");
+  <button type="button" data-tab="${t.id}" aria-expanded="false" aria-controls="work">
+    <span class="en">${esc(t.en)}</span>
+    <span class="row2"><span>${esc(t.ko)}</span><span class="num">${esc(countOf(t.id))}</span></span>
+    <span class="arrow">펼치기 ↓</span>
+  </button>`).join("");
 
 function row(t) {
   const on = !!t.url;
@@ -353,15 +354,17 @@ function row(t) {
 }
 
 function render() {
-  const tab = TABS.find(t => t.id === current);
-  for (const b of $("side").querySelectorAll("button")) {
+  for (const b of $("cats").querySelectorAll("button")) {
     const on = b.dataset.tab === current;
-    b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    b.setAttribute("aria-expanded", on);
+    b.querySelector(".arrow").textContent = on ? "접기 ↑" : "펼치기 ↓";
   }
+  $("work").hidden = !current;
+  if (!current) return;
   $("p-cal").hidden = current !== "cal";
   $("p-tools").hidden = current === "cal";
   if (current === "cal") return;
-  $("p-tools").setAttribute("aria-labelledby", `tab-${current}`);
+  const tab = TABS.find(t => t.id === current);
   $("t-en").textContent = tab.en;
   $("t-ko").textContent = tab.ko;
   const all = TOOLS.filter(t => t.tab === current);
@@ -374,22 +377,18 @@ function render() {
   $("list").innerHTML = list.length ? list.map(row).join("") : `<div class="empty">찾는 항목이 없습니다. 검색어를 바꿔 보세요.</div>`;
 }
 
-const pick = (id, scroll) => {
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+const pick = (id, toggle) => {
   if (!TABS.some(t => t.id === id)) return;
   if (id !== current) $("q").value = "";
-  current = id; render();
-  if (scroll) $("work").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  current = (toggle && id === current) ? null : id;
+  render();
+  if (current) $("work").scrollIntoView({ behavior: smooth(), block: "start" });
 };
-$("side").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.tab); });
-$("side").addEventListener("keydown", e => {
-  const keys = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 };
-  if (!(e.key in keys)) return;
-  e.preventDefault();
-  const i = (TABS.findIndex(t => t.id === current) + keys[e.key] + TABS.length) % TABS.length;
-  pick(TABS[i].id); $("tab-" + TABS[i].id).focus();
-});
-for (const box of [$("cats"), $("nav")])
-  box.addEventListener("click", e => { const a = e.target.closest("[data-tab]"); if (a) { e.preventDefault(); pick(a.dataset.tab, true); } });
+$("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.tab, true); });
+$("nav").addEventListener("click", e => { const a = e.target.closest("[data-tab]"); if (a) { e.preventDefault(); pick(a.dataset.tab, false); } });
+for (const c of document.querySelectorAll(".close"))
+  c.addEventListener("click", () => { const id = current; current = null; render(); $("cats").querySelector(`[data-tab="${id}"]`)?.focus(); });
 $("q").addEventListener("input", render);
 $("year").textContent = today.getFullYear();
 render();
