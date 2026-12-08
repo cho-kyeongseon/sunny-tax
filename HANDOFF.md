@@ -27,6 +27,7 @@
 - 카드 설명 글자 13 → 14px. 가로 4개로 가장 좁은 폭(1201px)에서도 가장 긴 설명이 카드 안에 들어감(252px 카드에 162px).
 - 신고 일정 작은 글자: 날짜 아래 '연도 · 요일' 13 → 14px(한 줄 고정, 날짜 칸 5.4em → 6.2em), 항목 설명 14 → 15px, 아래 안내문 13 → 14px.
 - 신고 일정 정리(번잡해 보여서): 각 항목의 연도 삭제 → 요일만, 올해가 아닌 해로 넘어가는 곳에 연도 글자 한 줄(`.yr`, 선 없음). 회색 글자는 모두 14px로 통일(항목 설명·요일·안내문·목록 제목 아래 문구·'매월 10일' 설명). 글자 크기는 큰 날짜 32 / 제목 17 / 회색 14 세 단계. 항목 여백 20 → 24px, 링크는 설명 바로 아래(14px). '매월 10일' 줄도 제목 17px 500·설명 회색 14px로 다른 항목과 맞춤. 날짜 칸은 88px(`--dcol`)이고, 날짜·요일·연도 글자는 이 칸 가운데 정렬.
+- 2026-12-08 이름 변경: GitHub 저장소 tax-tools-home → sunny-tax, Vercel 프로젝트도 sunny-tax, 주소 sunny-tax.vercel.app 추가(homepage·tax-homepage.vercel.app은 다른 사람이 쓰고 있어 불가).
 - 메인 화면 디자인 규칙을 `모노톤.md`로 정리(색·글꼴·굵기·크기 단계·링크·선·간격·부품·신고서에 적용할 때). 다른 도구도 이 문서로 통일할 예정.
 - 미리보기에서 확인(미리보기는 Pretendard를 못 받아 맑은 고딕으로 보임 — 실제 사이트에서 한 번 더 볼 것).
 
@@ -56,13 +57,13 @@
 
 ## 실행 방법
 - 설치할 것 없음. `index.html`을 브라우저로 열면 됨(글꼴 Pretendard는 인터넷에서 불러옴).
-- 배포: main에 푸시하면 Vercel이 자동 배포. 수동 확인은 `vercel.cmd ls tax-tools-home --scope sunny-f574`.
+- 배포: main에 푸시하면 Vercel이 자동 배포. 수동 확인은 `vercel.cmd ls sunny-tax --scope sunny-f574`(이 컴퓨터엔 vercel CLI가 없어 Vercel 화면에서 확인).
 
 ## 원본 자료 위치
 - 이 프로젝트는 원본 자료가 없음. 모든 내용이 `index.html` 안에 있음.
 - 연결된 각 도구는 자기 저장소·Vercel 프로젝트에 있음(같은 USB의 `주말수업\`, `법인세 작업물\` 등 — 드라이브 문자는 그때그때 다름).
 
 ## 링크
-- 사이트: https://tax-tools-home.vercel.app
-- GitHub: https://github.com/cho-kyeongseon/tax-tools-home (main)
-- Vercel: 프로젝트 tax-tools-home (팀 sunny-f574)
+- 사이트: https://sunny-tax.vercel.app (옛 주소 https://tax-tools-home.vercel.app 도 그대로 열림 — 지우지 말 것)
+- GitHub: https://github.com/cho-kyeongseon/sunny-tax (main, 옛 이름 tax-tools-home에서 넘어감)
+- Vercel: 프로젝트 sunny-tax (팀 sunny-f574)
