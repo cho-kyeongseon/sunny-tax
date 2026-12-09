@@ -67,3 +67,8 @@
 - 사이트: https://sunny-tax.vercel.app (옛 주소 https://tax-tools-home.vercel.app 도 그대로 열림 — 지우지 말 것)
 - GitHub: https://github.com/cho-kyeongseon/sunny-tax (main, 옛 이름 tax-tools-home에서 넘어감)
 - Vercel: 프로젝트 sunny-tax (팀 sunny-f574)
+
+## 2026-12-09 모노톤.md에 '10-1. 가시성 보완' 추가
+- 실수령액 계산기에 모노톤을 입혔더니 순수 흑백만으로는 정보가 잘 안 보여, 사용자 요청으로 보완한 규칙을 모노톤.md에 추가.
+- 내용: 구획마다 밝은 회색(`--soft`) 바탕, 입력칸·표는 흰 바탕, 하늘색은 구획 제목 막대·선택 탭 띠·결과/합계 금액·포커스에, 이름표 검정 500, 합계 줄 흑백 반전. 1장 원칙과 11장 '하지 말 것'에 예외 문구도 넣음.
+- 메인 화면(index.html)은 바꾸지 않음. 입력·결과가 많은 도구 화면에만 적용.
