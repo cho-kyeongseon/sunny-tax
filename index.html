@@ -1,223 +1,147 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SUNNY</title>
 <meta name="description" content="법인세 신고서 작성기, 급여 계산기, 장부·일용직 판정 도구와 세무 신고 일정을 한곳에 모았습니다.">
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
-<style>
-/* VOICE  work: 세무 실무자가 매일 여는 도구함
-   IDEA   기업 재무정보 조회 사이트와 같은 결 — 흑백 아카이브, 가는 글자, 넓은 자간, 가는 선
-   PICTURE 첫 화면 오른쪽의 검은 '다가오는 신고 기한' 게시판
-   COLOUR 흰 #fff, 검정 #000, 회색 #555, 선 #e3e3e3, 바탕 회색 #f5f5f5, 강조는 짙은 빨강 #a4161a를 아주 조금, 도구 링크만 하늘색 #1f8fd8 — 전체 규칙은 모노톤.md
-   TYPE   Pretendard(한글·라틴·숫자 모두). 굵기 위계: 큰 숫자·큰 제목 300 / 본문·작은 회색 글자 400 / 항목 제목 500 / 띠·D-day 600
-   LAYOUT 맨 위 검은 띠, 노트북: 제목 왼쪽 / 게시판 오른쪽, 아래로 도구 목록, 신고 일정, 꼬리말. 폰: 제목 → 게시판 → 목록 */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#000000,#f2f2f2);--mute:light-dark(#555555,#ababab);
-  --line:light-dark(#e3e3e3,#262626);--soft:light-dark(#f5f5f5,#151515);--acc:light-dark(#a4161a,#e0565a);
-  --sky:light-dark(#1f8fd8,#5ec0f5);
-  --board:#000;--boardink:#ffffff;--boardmute:#cccccc;--boardline:#2a2a2a;
-  --font:"Pretendard","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<!-- 디자인과 틀은 중소기업·세액공제 판단기와 같음. 원본은 홈페이지/판단기틀, 고친 뒤 적용.py 실행 -->
+<style id="sh-css">
+/* 판단기 틀 — 중소기업·세액공제 판단기의 디자인. 원본: 홈페이지/판단기틀/판단기틀.css (고치면 적용.py로 각 도구에 다시 넣는다) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1626);--ink:light-dark(#252b38,#dde2ec);--sub:light-dark(#4a5268,#a9b2cc);--zone:light-dark(#eff5ff,#182338);--line:light-dark(#c6d7f3,#334666);--co:#3a73d9;--lk:light-dark(#2a60c4,#9dc0ff);--ok:light-dark(#0b6b3a,#6fdca0);--no:light-dark(#b8150f,#ff9a92);--wait:light-dark(#8a5200,#ffc56b);--field:light-dark(#fff,#0f1626);--trk:light-dark(#d3e3fd,#294063);--thead:light-dark(#1d3b78,#22447f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--font);letter-spacing:.01em;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-b,strong{font-weight:600}
-.num{font-family:var(--font);font-weight:400;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.3}h3{font-size:17px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--field);border-radius:4px;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+button.p,a.btn.p{background:var(--co);border-color:var(--co);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid light-dark(#0b0f1c,#fff);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--field)}
+select option{background:light-dark(#fff,#0f1626);color:light-dark(#252b38,#dde2ec)}
+input:disabled,select:disabled{color:var(--sub);background:var(--zone)}
+input[type=checkbox],input[type=radio]{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--co)}
+a{color:var(--lk)}small,.s{font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:500;color:var(--sub);font-size:14px}
+td.num,th.num{text-align:right}
+.Y{color:var(--ok)}.N{color:var(--no)}.W{color:var(--wait)}
 
-/* 맨 위 띠와 머리 */
-.strip{background:#000;color:#fff;text-align:center;font-size:13px;font-weight:600;letter-spacing:.24em;padding:8px 16px}
-.top{border-bottom:1px solid var(--line);padding-block:0}
-.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{font-weight:500;font-size:17px;letter-spacing:.18em}
-.nav{display:flex;gap:28px;font-size:14px;letter-spacing:.12em;color:var(--mute)}
-.nav a:hover{color:var(--ink)}
+/* 상단 파란 띠: 제목, 예시·저장·새로 작성·파일 열기, 큰 결과, 설명 */
+#sh-head{background:var(--co);color:#fff}
+#sh-head .w{padding-block:22px 26px}
+.sh-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.sh-top h1{font-size:19px;font-weight:700;line-height:1.6;letter-spacing:0}.sh-top div{display:flex;flex-wrap:wrap;gap:8px}
+#sh-head button,#sh-head select{background:transparent;border-color:#ffffff80;color:#fff;font-size:15px;width:auto}#sh-head option{color:#000;background:#fff}
+#sh-head :focus-visible{outline-color:#fff}
+#sh-vd{font-size:clamp(32px,6vw,52px);line-height:1.1;font-weight:700;margin-top:22px}
+#sh-hm{margin-top:10px}#sh-hm:empty{display:none}#sh-hm button{margin-left:8px}
+#sh-head #sh-keep{background:#fff;color:#2557b3;border-color:#fff;font-weight:700}
+#sh-vs{max-width:68ch;margin-top:10px;min-height:3.2em}
+/* 요건별 판정 띠 */
+#sh-gates{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;border-top:1px solid #ffffff40}
+#sh-gates ol{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0;padding:0;list-style:none}
+#sh-gates .w{padding-inline:0}
+#sh-gates li{padding:10px max(8px,1.4vw);border-right:1px solid #ffffff40;font-size:14px}#sh-gates li:last-child{border:0}
+#sh-gates li.good,#sh-gates li.bad{border-right-color:#c3cce6;border-bottom:2px solid #3a73d9}
+#sh-gates b{display:block;font-size:17px;line-height:1.3}
+#sh-gates li.bad{background:#fff;color:#a8322c}#sh-gates li.good{background:#fff;color:#0b6b3a}#sh-gates li.warn{background:#fff;color:#8a5200;border-right-color:#c3cce6;border-bottom:2px solid #3a73d9}
 
-/* 첫 화면 */
-.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:stretch}
-.hero .in>div:first-child{display:flex;flex-direction:column}
-.cats{margin-top:auto}
-.hero h1{font-size:clamp(32px,4.4vw,46px);line-height:1.3;letter-spacing:.04em;margin:0 0 20px;font-weight:300}
-/* 메뉴: 윗줄 세목 3칸, 아랫줄 기타·신고 일정 2칸 */
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink)}
-.cats button{grid-column:span 2}
-.cats button:nth-child(n+4){grid-column:span 3}
-.cats button{font:inherit;font-size:18px;letter-spacing:.06em;color:var(--ink);background:var(--bg);border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px;min-height:72px}
-.cats button+button{border-left:1px solid var(--line)}
-.cats button:nth-child(4){border-left:0}
-.cats button:hover{background:var(--soft)}
-.cats button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
-.cats button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 왼쪽 메뉴 */
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - 232px)}
+.side{background:var(--zone);border-right:1px solid var(--line)}
+.side table{font-size:15px}.side td,.side th{padding:0;border-bottom:1px solid var(--line)}.side th{padding:12px 16px}
+.side a{display:block;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.4}
+.side a span{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--sub)}.side a span:empty{display:none}
+.side a[aria-current]{background:var(--co);color:#fff}.side a[aria-current] span{color:#fff}
+.side .grp th{padding:16px 16px 6px;font-weight:700}
+.lawd{padding:16px;font-size:14px;line-height:1.5;color:var(--sub)}.lawd>*{display:block}.lawd b{color:var(--ink)}
 
-.board{--sky:#5ec0f5;background:var(--board);color:var(--boardink);padding:28px clamp(20px,3vw,36px);display:flex;flex-direction:column}
-.board-h{display:flex;justify-content:space-between;gap:12px;font-size:14px;letter-spacing:.08em;color:var(--boardmute);border-bottom:1px solid var(--boardline);padding-bottom:12px}
-.next{padding:22px 0 24px;border-bottom:1px solid var(--boardline)}
-.next .date{font-size:clamp(60px,8.5vw,96px);line-height:1;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;font-weight:300}
-.next .dd{font-size:14px;font-weight:600;letter-spacing:.14em;border:1px solid #fff;padding:3px 10px;align-self:center}
-.next h2{font-size:20px;margin:16px 0 2px;font-weight:500;letter-spacing:.04em}
-.next p{margin:0;color:var(--boardmute);font-size:15px}
-.next a{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;letter-spacing:.08em;padding-bottom:1px}
-/* 신고 기한에 연결된 도구 이름 — 시나모롤 하늘색 */
-a.tool{color:var(--sky);border-bottom:1px solid var(--sky)}
-a.tool:hover{border-bottom-width:2px}
-.later{list-style:none;margin:0;padding:0;flex:1}
-.later li{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--boardline);align-items:baseline;font-size:15px}
-.later .num{font-size:19px}
-.later .d{color:var(--boardmute);font-size:13px;letter-spacing:.08em;white-space:nowrap}
-.board small{display:block;margin-top:14px;color:var(--boardmute);font-size:14px;line-height:1.6}
+/* 본문: 왼쪽 입력, 오른쪽 근거 */
+.vw{padding-block:26px 40px}.vw>h2,.vw section>h2{margin-bottom:6px}.vw>section+section,.vw>.two+section{margin-top:34px}
+.io{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:28px}
+section.f{padding-block:0 28px}section.f>h2{margin-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+label.t{display:grid;gap:4px;font-size:15px;font-weight:500;align-content:start}label.t small{font-weight:400}
+label.c{display:flex;gap:10px;margin-top:12px;font-size:15px;line-height:1.5}
+.row{background:var(--zone);padding:14px;margin-top:12px;border-radius:4px}.row .g{margin-top:0}
+.row .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.row .h button{font-size:14px}
+.add{margin-top:12px}
+.asd{align-self:start}
+.asd>div{background:var(--zone);padding:18px;margin-bottom:14px;border-radius:4px}
+.why{margin:10px 0 0;padding:0;list-style:none}.why li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}.why b{margin-right:6px}
+.bar{margin-top:14px;font-size:14px}.bar p{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.trk{height:26px;background:var(--trk);position:relative;margin-top:4px}.trk i{display:block;height:100%;background:var(--co)}.trk i.o{background:light-dark(#e0645c,#e57a72)}.trk u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.sh-msg{min-height:1.6em;margin-top:8px}
+.kv{margin-top:14px}.kv th{width:11em;font-size:15px}.kv td{font-weight:500}.kv .big{font-size:22px;font-weight:700;line-height:1.3}
+.ul{margin:8px 0 0;padding-left:20px;font-size:15px}.ul li{margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:34px}
+.det{border-top:1px solid var(--line);padding:12px 0}.det summary{cursor:pointer;font-weight:700;min-height:32px}
+/* 강조: 결과 줄은 연한 파랑 + 굵게, 해당 줄은 파랑 반전, 넓은 표 머리는 남색 */
+tr.on td,tr.on th,tr.total td,tr.total th{background:var(--zone);font-weight:700;color:var(--ink)}tr.sub td,tr.sub th{font-size:14px;color:var(--sub)}tr.me td{background:var(--co);color:#fff}tr.off td{color:var(--sub)}
+.asd tr.on td,.asd tr.on th,.asd tr.total td,.asd tr.total th{background:var(--trk)}
+.dark thead th{background:var(--thead);color:#fff;font-size:15px}
+.band{background:var(--zone);padding-block:32px}.band.b{background:var(--bg)}.band h2{margin-bottom:6px}
+.law{columns:2 340px;gap:40px;padding-left:20px;font-size:15px;margin:14px 0 0}.law li{break-inside:avoid;margin-bottom:10px}
+/* 예전 도구에서 쓰던 이름 */
+:root{--mute:var(--sub);--soft:var(--zone);--acc:var(--no);--sky:var(--co)}
+.hint{font-size:14px;color:var(--sub);margin-top:6px}.warn:empty{display:none}
 
-/* 도구 목록 */
-.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:8px}
-.sec-h h2{font-size:clamp(26px,3vw,32px);letter-spacing:.2em;margin:0;line-height:1.3;font-weight:300}
-.sec-h p{margin:6px 0 0;color:var(--mute);font-size:14px}
-.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tab{font:inherit;font-size:14px;letter-spacing:.06em;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
-.tab:hover{border-color:var(--ink)}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab b{font-weight:400;opacity:.7;margin-left:6px}
-#q{font:inherit;font-size:16px;padding:8px 2px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);width:220px;min-height:40px}
-#q:focus{outline:none;border-bottom-width:2px}
-.due{color:var(--ink)!important}
-.due:empty{display:none}
-/* 도구 카드 — 가로 4개(1200px 아래 3개), 정사각형. 평소엔 제목만, 마우스를 올리면 설명이 펼쳐짐 */
-#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-@media(max-width:1200px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{position:relative;display:block;aspect-ratio:1/1;border:1px solid var(--line);background:var(--bg);overflow:hidden;transition:border-color .2s,background .2s}
-.card .body{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);text-align:center}
-.card .t{font-size:clamp(17px,1.5vw,20px);font-weight:500;letter-spacing:.02em;line-height:1.4}
-.card .s{margin:0;max-height:0;overflow:hidden;font-size:14px;line-height:1.6;color:var(--mute);opacity:0;transition:max-height .35s ease,opacity .3s ease .05s,margin .35s ease}
-.card:hover,.card:focus-visible{border-color:var(--ink)}
-a.card:hover{background:var(--soft)}
-.card:hover .s,.card:focus-visible .s,.card:focus-within .s{opacity:1;max-height:12em;margin-top:14px}
-a.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.card.wait .t{color:var(--mute)}
-@media(hover:none){.card .s{opacity:1;max-height:12em;margin-top:14px}}
-.empty{grid-column:1/-1;padding:40px 0;color:var(--mute);border-bottom:1px solid var(--line)}
+/* 저장 목록 */
+.lf{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:16px 0}
+#sh-lt .btns button{padding:0 12px;font-size:14px}#sh-lt .num{white-space:nowrap}
 
-/* 신고 일정 */
-.cal{background:var(--soft)}
-.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
-.sched{--dcol:88px}
-.ev{display:grid;grid-template-columns:var(--dcol) minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
-.ev .num{font-size:32px;line-height:1.05;font-weight:300}
-.ev>.num{text-align:center}
-.ev .wd{display:block;font-size:14px;white-space:nowrap;color:var(--mute);letter-spacing:.04em;margin-top:8px}
-.ev h3{margin:2px 0 6px;font-size:17px;font-weight:500;letter-spacing:.02em}
-.ev p{margin:0;color:var(--mute);font-size:14px}
-.ev p.go{margin-top:6px}
-.ev a{font-size:14px;font-weight:500}
-/* 해가 바뀌는 곳의 연도 구분 줄 — 양쪽 칸을 가로지름 */
-.yr{grid-column:1/-1;width:var(--dcol);text-align:center;padding:28px 0 0 .2em;font-size:14px;letter-spacing:.2em;color:var(--mute)}
-.ev.soon .num{color:var(--acc);font-weight:400}
-.fixed{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--ink);font-size:14px;color:var(--mute)}
-.fixed strong{font-size:17px;font-weight:500;letter-spacing:.04em;color:var(--ink)}
-.note{color:var(--mute);font-size:14px;margin:18px 0 0}
-
-/* 작은 회색 글자는 굵기 400 — 300 이하는 작은 크기에서 획이 1픽셀보다 얇아져 윈도우에서 끊겨 보임. 위계는 크기·색으로 구분 */
-.sec-h p,.card .s,.ev p,.ev .wd,.yr,.fixed,.note,.board-h,.board small,.next p,.later .d,.nav,.foot{font-weight:400}
-
-/* 꼬리말 */
-.foot{border-top:1px solid var(--line);color:var(--mute);font-size:13px;letter-spacing:.04em}
-.foot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
-.foot .brand{color:var(--ink)}
-.foot p{margin:0 0 6px;max-width:46em}
-
-/* 펼쳐지는 목록 */
-#work{border-top:1px solid var(--line)}
-#work[hidden]{display:none}
-.panel[hidden]{display:none}
-.panel .sec-h{border-top:0;padding-top:0}
-.tools-ctrl{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
-@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-#work:not([hidden]) .in{animation:open .25s ease-out}
-@media(prefers-reduced-motion:reduce){#work:not([hidden]) .in{animation:none}}
-
-@media(max-width:900px){
-  .hero .in{grid-template-columns:minmax(0,1fr)}
-  #list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .sched{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:600px){
-  .strip{letter-spacing:.14em}
-  .brand{letter-spacing:.1em}
-  .nav{gap:14px;letter-spacing:.02em;font-size:13px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-  .nav a{flex:none}
-  .cats button{padding:12px 10px;min-height:60px;font-size:16px}
-  .tools-ctrl,#q{width:100%}
-  #q{flex:1}
-  #list{grid-template-columns:minmax(0,1fr)}
-  .card{aspect-ratio:auto;padding:28px 20px}
-  .card .body,.card:hover .body{position:static;transform:none;text-align:left}
-  .card .s{opacity:1;max-height:none;margin-top:10px}
-  .sec-h h2{letter-spacing:.12em}
-  #q{width:100%}
-  .ctrl{width:100%}
-  .foot .in{grid-template-columns:minmax(0,1fr)}
-  .later li{grid-template-columns:4.4em minmax(0,1fr) auto}
-}
-@media(prefers-reduced-motion:reduce){.card .s{transition:none}}
+@media(min-width:1131px){.asd{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto}}
+@media(max-width:1130px){.io,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.shell{grid-template-columns:150px minmax(0,1fr)}.side a,.side th,.side .grp th{padding-inline:10px}}
+@media(max-width:600px){.shell{display:block}.side{border:0}.side thead{display:none}.side tbody{display:grid;grid-template-columns:1fr 1fr}.side tr{display:block}.side .grp{grid-column:1/-1}.side .grp th{display:block}.side td{display:block;height:100%}.side a{height:100%}
+.kv th{width:7.5em}.lf{grid-template-columns:1fr}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:left!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--sub);font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{color-scheme:light}.side,.sh-top div,#sh-hm,#sh-gates,[data-keep],.noprint{display:none!important}.shell{display:block}#sh-head{background:#fff;color:#000}#sh-vs{min-height:0}.io{display:block}.asd{max-height:none;position:static}tr{break-inside:avoid}}
 </style>
-</head>
-<body>
-
-<div class="strip">TAX &amp; ACCOUNTING TOOLKIT &nbsp;·&nbsp; SUNNY</div>
-<header class="band top">
-  <div class="in">
-    <a class="brand" href="#">SUNNY</a>
-    <nav class="nav" id="nav"><a href="#work" data-tab="wht">원천세</a><a href="#work" data-tab="income">종합소득세</a><a href="#work" data-tab="corp">법인세</a><a href="#work" data-tab="etc">기타</a><a href="#work" data-tab="cal">신고 일정</a></nav>
-  </div>
-</header>
-
-<section class="band hero">
-  <div class="in">
-    <div>
-      <h1>신고서 작성부터<br>급여·판정까지,<br>실무 도구를 한곳에</h1>
-      <div class="cats" id="cats" aria-label="메뉴"></div>
-    </div>
-    <aside class="board" aria-label="다가오는 신고 기한">
-      <div class="board-h"><span>다가오는 신고 기한</span><span id="today"></span></div>
-      <div class="next" id="next"></div>
-      <ul class="later" id="later"></ul>
-      <small>토·일요일 기한은 다음 월요일로 옮겨 표시합니다. 공휴일은 국세청 세무일정에서 확인하세요.</small>
-    </aside>
-  </div>
-</section>
-
-<section class="band" id="work" hidden>
-  <div class="in">
-
-    <div class="panel" id="p-tools">
-      <div class="sec-h">
-        <div><h2 id="t-ko"></h2><p id="count"></p><p id="due" class="due"></p></div>
-        <div class="tools-ctrl"><input id="q" type="search" placeholder="이 목록에서 찾기" aria-label="목록 검색"></div>
-      </div>
-      <div id="list"></div>
-    </div>
-
-    <div class="panel" id="p-cal" hidden>
-      <div class="sec-h"><div><h2>신고 일정</h2><p>앞으로 다가오는 주요 세목의 신고·납부 기한입니다.</p></div></div>
-      <div class="fixed"><strong>매월 10일</strong><span>원천세 신고·납부 (전월 지급분, 반기납부자는 1월·7월)</span></div>
-      <div class="sched" id="sched"></div>
-      <p class="note">12월 결산 법인과 일반적인 개인사업자 기준입니다. 결산월, 성실신고확인 대상 여부, 공휴일에 따라 기한이 달라질 수 있습니다.</p>
-    </div>
-  </div>
-</section>
-
-<footer class="band foot">
-  <div class="in">
-    <div><div class="brand">SUNNY</div></div>
-    <div>
-      <p>이 사이트의 도구와 일정은 실무 참고용이며 세무 자문이 아닙니다. 실제 신고 전에는 홈택스 서식과 관련 법령을 확인하세요.</p>
-      <p>© <span id="year"></span> SUNNY</p>
-    </div>
-  </div>
-</footer>
-
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px;margin-top:18px}.cards[hidden],.tools[hidden]{display:none}
+.tc{display:flex;flex-direction:column;justify-content:center;height:156px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;text-align:center;overflow:hidden}.tc b{font-size:18px;line-height:1.4}.tc.off{background:var(--zone)}.tc.off b{color:var(--sub)}
+.tc p{margin:0;font-size:14px;line-height:1.5;color:var(--sub);max-height:0;opacity:0;overflow:hidden}
+/* 마우스를 올리거나 키보드로 고르면 설명이 보인다. 마우스가 없는 기기는 처음부터 보인다 */
+.tc:hover,.tc:focus-visible{background:var(--zone);border-color:var(--co)}.tc:hover p,.tc:focus-visible p{max-height:none;opacity:1;margin-top:6px;transition:opacity .2s}a.tc:hover b{color:var(--lk)}
+@media(hover:none){.tc{height:auto;padding:16px 18px;text-align:left}.tc p{max-height:none;opacity:1;margin-top:6px}}
+.tools td:first-child{width:30%}.tools td:last-child{width:92px;white-space:nowrap}#later td:first-child,#later td:last-child{white-space:nowrap}
+@media(max-width:1130px){#p-tools .io{grid-template-columns:minmax(0,1fr)!important}}@media(max-width:600px){.tools td:first-child,.tools td:last-child{width:auto}}
+</style></head><body>
+<header id="sh-head"><div class="w">
+<div class="sh-top"><h1>SUNNY</h1><div>
+<select id="open" aria-label="도구 바로 열기"><option value="">도구 바로 열기</option></select>
+<button type="button" id="sh-keep">신고 일정</button></div></div>
+<p id="sh-hm" role="status"></p><p id="sh-vd" aria-live="polite">준비 중</p><p id="sh-vs"></p>
+</div></header>
+<div class="shell"><nav class="side" aria-label="메뉴"><table><thead><tr><th>메뉴</th></tr></thead><tbody>
+<tr><td><a href="#all">홈<span id="s-all"></span></a></td></tr>
+<tr class="grp"><th scope="colgroup">세목</th></tr>
+<tr><td><a href="#wht">원천세<span id="s-wht"></span></a></td></tr>
+<tr><td><a href="#income">종합소득세<span id="s-income"></span></a></td></tr>
+<tr><td><a href="#corp">법인세<span id="s-corp"></span></a></td></tr>
+<tr><td><a href="#etc">기타<span id="s-etc"></span></a></td></tr>
+<tr class="grp"><th scope="colgroup">일정</th></tr>
+<tr><td><a href="#cal">신고 일정<span id="s-cal"></span></a></td></tr>
+</tbody></table><p class="lawd"><b>안내</b><span>도구와 일정은 실무 참고용이며 세무 자문이 아닙니다. 실제 신고 전에는 홈택스 서식과 관련 법령을 확인하세요.</span></p></nav>
+<div id="app">
+<div id="sh-gates" hidden><div class="w"><ol></ol></div></div>
+<div id="p-tools"><div class="w io" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)"><section><h2 id="t-ko"></h2><p class="s" id="count"></p>
+<div class="lf" style="grid-template-columns:1fr"><input id="q" type="search" placeholder="도구 찾기" aria-label="도구 찾기"></div>
+<table class="stack tools"><thead><tr><th>도구</th><th>설명</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<div class="cards" id="cards" hidden></div></section>
+<aside class="asd" aria-label="다가오는 신고 기한"><div><h2>다가오는 신고 기한</h2><p class="s">오늘 <span id="today"></span></p><table style="margin-top:8px"><tbody id="later"></tbody></table>
+<p class="s" style="margin-top:12px">토·일요일 기한은 다음 월요일로 옮겨 표시합니다. 공휴일은 국세청 세무일정에서 확인하세요.</p></div></aside></div></div>
+<div id="p-cal" class="w vw" hidden><h2>신고 일정</h2><p class="s">앞으로 다가오는 주요 세목의 신고·납부 기한입니다. 원천세는 매월 10일(전월 지급분, 반기납부자는 1월·7월)입니다.</p>
+<table class="stack" style="margin-top:14px"><thead><tr><th>기한</th><th>신고</th><th>도구</th><th>남은 날</th></tr></thead><tbody id="sched"></tbody></table>
+<p class="s" style="margin-top:14px">12월 결산 법인과 일반적인 개인사업자 기준입니다. 결산월, 성실신고확인 대상 여부, 공휴일에 따라 기한이 달라질 수 있습니다.</p></div>
+<div id="v-list" class="w vw" hidden></div>
+</div></div>
 <script>
 {
 /* ──────────────────────────────────────────────────────────────
@@ -330,82 +254,58 @@ const board = [withholding, ...upcoming].sort((a, b) => a.date - b.date);
 
 const toolLink = id => { const t = byId[id]; return t && t.url ? `<a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>` : ""; };
 
+const kday = d => `${d.getMonth() + 1}월 ${d.getDate()}일`;
 $("today").textContent = `${today.getFullYear()}. ${today.getMonth() + 1}. ${today.getDate()}. (${WD[today.getDay()]})`;
 const n0 = board[0];
-$("next").innerHTML = `
-  <div class="date num">${md(n0.date)}<span class="dd num">${dday(n0.date)}</span></div>
-  <h2>${esc(n0.t)}</h2><p>${esc(n0.s)}</p>${toolLink(n0.tool)}`;
-$("later").innerHTML = board.slice(1, 5).map(e => `
-  <li><span class="num">${md(e.date)}</span><span>${esc(e.t)}</span><span class="d">${dday(e.date)}</span></li>`).join("");
 
-/* 각 항목엔 요일만. 올해가 아닌 해로 넘어가는 곳에만 연도 구분 줄 */
+/* 오른쪽: 다가오는 신고 기한 */
+$("later").innerHTML = board.slice(0, 6).map(e => `<tr><td><b>${kday(e.date)}</b></td><td>${esc(e.t)}${e.tool && toolLink(e.tool) ? `<br>${toolLink(e.tool)}` : ""}</td><td class="num">${dday(e.date)}</td></tr>`).join("");
+
+/* 신고 일정. 해가 바뀌는 곳에만 연도 줄 */
 let schedYear = today.getFullYear();
-$("sched").innerHTML = upcoming.slice(0, 8).map(e => {
-  const soon = (e.date - today) / 864e5 <= 30;
-  const y = e.date.getFullYear();
-  const yr = y !== schedYear ? `<div class="yr num">${y}</div>` : "";
+$("sched").innerHTML = upcoming.slice(0, 11).map(e => {
+  const y = e.date.getFullYear(), yr = y !== schedYear ? `<tr class="on"><td colspan="4">${y}년</td></tr>` : "";
   schedYear = y;
-  return `${yr}<div class="ev${soon ? " soon" : ""}">
-    <div class="num">${md(e.date)}<span class="wd">${WD[e.date.getDay()]}요일</span></div>
-    <div><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p>${e.tool ? `<p class="go">${toolLink(e.tool)}</p>` : ""}</div>
-  </div>`;
+  return `${yr}<tr><td data-l="기한"><b class="${(e.date - today) / 864e5 <= 30 ? "N" : ""}">${kday(e.date)} (${WD[e.date.getDay()]})</b></td><td data-l="신고">${esc(e.t)}<br><span class="s">${esc(e.s)}</span></td><td data-l="도구">${toolLink(e.tool)}</td><td data-l="남은 날">${dday(e.date)}</td></tr>`;
 }).join("");
 
-/* 메뉴 — 누르면 아래에 목록이 펼쳐지고, 다시 누르면 닫힘 */
-let current = null;   // 펼쳐진 메뉴 (없으면 null)
-
-$("cats").innerHTML = TABS.map(t => `
-  <button type="button" data-tab="${t.id}" aria-expanded="false" aria-controls="work">
-    <span>${esc(t.ko)}</span>
-  </button>`).join("");
-
+/* 메뉴와 목록 */
+const VIEWS = ["all", ...TABS.map(t => t.id)];
+let current = "all";
 function row(t) {
-  const on = !!t.url;
-  const tag = on ? "a" : "div";
-  const attr = on ? `href="${esc(t.url)}" target="_blank" rel="noopener"` : `aria-disabled="true" tabindex="0"`;
-  return `<${tag} class="card${on ? "" : " wait"}" ${attr}>
-    <div class="body"><div class="t">${esc(t.title)}</div><p class="s">${esc(t.desc)}</p></div>
-  </${tag}>`;
+  return `<tr class="${t.url ? "" : "off"}"><td data-l="도구"><b>${esc(t.title)}</b><br><span class="s">${esc(t.sub)}</span></td><td data-l="설명">${esc(t.desc)}</td>
+    <td>${t.url ? `<a class="btn p" href="${esc(t.url)}" target="_blank" rel="noopener">열기</a>` : "준비 중"}</td></tr>`;
 }
-
+/* 홈은 카드, 세목별 화면은 표 */
+function card(t) {
+  const tag = t.url ? "a" : "div";
+  return `<${tag} class="tc${t.url ? "" : " off"}"${t.url ? "" : ` tabindex="0"`}${t.url ? ` href="${esc(t.url)}" target="_blank" rel="noopener"` : ""}><b>${esc(t.title)}</b><p>${esc(t.desc)}</p></${tag}>`;
+}
 function render() {
-  for (const b of $("cats").querySelectorAll("button")) {
-    const on = b.dataset.tab === current;
-    b.setAttribute("aria-expanded", on);
-  }
-  $("work").hidden = !current;
-  if (!current) return;
-  $("p-cal").hidden = current !== "cal";
-  $("p-tools").hidden = current === "cal";
-  if (current === "cal") return;
-  const tab = TABS.find(t => t.id === current);
-  $("t-ko").textContent = tab.ko;
-  const all = TOOLS.filter(t => t.tab === current);
-  const ready = all.filter(t => t.url).length;
-  $("count").textContent = `${tab.note} 바로 쓸 수 있는 것 ${ready}개${all.length > ready ? `, 준비 중 ${all.length - ready}개` : ""}.`;
-  const nx = board.find(e => e.tax === current);
-  $("due").innerHTML = nx ? `다음 기한 <span class="num">${md(nx.date)}</span> ${esc(nx.t)} · ${dday(nx.date)}` : "";
+  const cal = current === "cal", tab = TABS.find(t => t.id === current), nx = cal || !tab ? n0 : board.find(e => e.tax === current) || n0;
+  for (const v of VIEWS) { const a = document.querySelector(`.side a[href="#${v}"]`); v === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    const L = TOOLS.filter(t => v === "all" || t.tab === v), r = L.filter(t => t.url).length; $("s-" + v).textContent = v === "cal" ? `다음 ${kday(n0.date)}` : `${r}개${L.length > r ? `, 준비 중 ${L.length - r}개` : ""}`; }
+  $("sh-vd").textContent = `${kday(nx.date)} ${nx.t}`;
+  $("sh-vs").textContent = `${dday(nx.date) === "오늘" ? "오늘이 기한입니다." : `${Math.round((nx.date - today) / 864e5)}일 남았습니다.`} ${nx.s}.`;
+  $("p-tools").hidden = cal; $("p-cal").hidden = !cal;
+  if (cal) return;
+  $("t-ko").textContent = tab ? tab.ko : "홈";
+  $("count").textContent = tab ? tab.note : "신고서 작성부터 급여·판정까지 실무 도구를 한곳에 모았습니다.";
   const q = $("q").value.trim().toLowerCase();
-  const list = all
-    .filter(t => !q || [t.title, t.desc, t.sub, ...(t.tags || [])].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (!!b.url) - (!!a.url));
-  $("list").innerHTML = list.length ? list.map(row).join("") : `<div class="empty">찾는 항목이 없습니다. 검색어를 바꿔 보세요.</div>`;
+  const list = TOOLS.filter(t => (!tab || t.tab === current) && (!q || [t.title, t.desc, t.sub, ...(t.tags || [])].join(" ").toLowerCase().includes(q))).sort((a, b) => (!!b.url) - (!!a.url));
+  const home = !tab, none = "찾는 도구가 없습니다. 검색어를 바꿔 보세요.";
+  document.querySelector(".tools").hidden = home; $("cards").hidden = !home;
+  if (home) $("cards").innerHTML = list.map(card).join("") || `<p class="s">${none}</p>`;
+  else $("list").innerHTML = list.map(row).join("") || `<tr><td colspan="3">${none}</td></tr>`;
 }
-
-const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-const pick = (id, toggle) => {
-  if (!TABS.some(t => t.id === id)) return;
-  if (id !== current) $("q").value = "";
-  current = (toggle && id === current) ? null : id;
-  render();
-  if (current) $("work").scrollIntoView({ behavior: smooth(), block: "start" });
-};
-$("cats").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.tab, true); });
-$("nav").addEventListener("click", e => { const a = e.target.closest("[data-tab]"); if (a) { e.preventDefault(); pick(a.dataset.tab, false); } });
+$("sh-gates").querySelector("ol").innerHTML = board.slice(0, 4).map(e => `<li>${esc(e.t)}<b>${kday(e.date)}, ${dday(e.date)}</b></li>`).join("");
+$("open").insertAdjacentHTML("beforeend", TOOLS.filter(t => t.url).map(t => `<option value="${esc(t.url)}">${esc(t.title)}</option>`).join(""));
+$("open").onchange = e => { const u = e.target.value; e.target.value = ""; if (u) window.open(u, "_blank", "noopener"); };
+$("sh-keep").onclick = () => { location.hash = "cal"; };
+const show = () => { const k = location.hash.slice(1); current = VIEWS.includes(k) ? k : "all"; $("q").value = ""; render(); };
+addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
 $("q").addEventListener("input", render);
-$("year").textContent = today.getFullYear();
-render();
+show();
 }
 </script>
-</body>
-</html>
+</body></html>

@@ -1,0 +1,36 @@
+/* 작성기 틀 — 신고서 작성기 두 개(종합소득세·법인세)에 쓰는 판단기 디자인. 원본: 홈페이지/판단기틀/작성기틀.css (고치면 적용.py)
+   작성기는 화면이 커서 판단기틀.css 전체를 넣지 않고, 색·글자·상단·왼쪽 메뉴·단추만 같은 값으로 맞춘다. A4 서식 안은 건드리지 않는다. */
+:root{--bg:light-dark(#fff,#0f1626);--ink:light-dark(#252b38,#dde2ec);--mute:light-dark(#4a5268,#a9b2cc);--sub:var(--mute);--soft:light-dark(#eff5ff,#182338);--zone:var(--soft);--line:light-dark(#c6d7f3,#334666);--co:#3a73d9;--lk:light-dark(#2a60c4,#9dc0ff);--sky:var(--lk);--ok:light-dark(#0b6b3a,#6fdca0);--acc:light-dark(#b8150f,#ff9a92);--wait:light-dark(#8a5200,#ffc56b);--trk:light-dark(#d3e3fd,#294063);
+--font:"Noto Sans KR","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",system-ui,sans-serif}
+body{font:400 16px/1.6 var(--font);letter-spacing:0;color:var(--ink);background:var(--bg)}
+b,strong{font-weight:700}
+:focus-visible{outline:3px solid light-dark(#0b0f1c,#fff);outline-offset:2px}
+/* 상단 */
+#sh-head{display:block;position:static;padding:0;border:0;background:var(--co);color:#fff;min-height:0}
+#sh-head .w{padding:22px max(16px,3vw) 26px;max-width:1240px;margin:auto}
+.sh-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#sh-head h1{font-size:19px;font-weight:700;line-height:1.6;letter-spacing:0;margin:0;color:#fff}.sh-top>div{display:flex;flex-wrap:wrap;gap:8px}
+#sh-head button,#sh-head select{font:inherit;font-size:15px;letter-spacing:0;min-height:44px;width:auto;padding:0 16px;border:1px solid #ffffff80;border-radius:4px;background:transparent;color:#fff;cursor:pointer}
+#sh-head select{padding:6px 10px}#sh-head option{color:#000;background:#fff}#sh-head :focus-visible{outline-color:#fff}
+#sh-head button.k{background:#fff;color:#2557b3;border-color:#fff;font-weight:700}
+#sh-hm{margin:10px 0 0}#sh-hm:empty{display:none}#sh-head #sh-hm button{margin-left:8px}
+#sh-vd{font-size:clamp(32px,6vw,52px);line-height:1.1;font-weight:700;margin:22px 0 0}#sh-vs{max-width:68ch;margin:10px 0 0;min-height:3.2em}
+#sh-gates{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;border-top:1px solid #ffffff40}
+#sh-gates ol{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0;padding:0;list-style:none}
+#sh-gates li{padding:10px max(8px,1.4vw);border-right:1px solid #ffffff40;font-size:14px;min-width:0}#sh-gates li:last-child{border:0}#sh-gates b{display:block;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
+/* 왼쪽 메뉴 */
+.sh-side{background:var(--zone);border-right:1px solid var(--line);padding:0}
+.sh-side .cap{margin:0;padding:16px 16px 8px;border:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mute);letter-spacing:0}
+.sh-side button{display:block;width:100%;min-height:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;line-height:1.4;text-align:left;letter-spacing:0;box-shadow:none;cursor:pointer}
+.sh-side button b{display:block}.sh-side button small,.sh-side button .st{display:block;margin:2px 0 0;font-size:14px;font-weight:400;color:var(--mute);white-space:normal;opacity:1}
+.sh-side button:hover:not(:disabled){background:var(--trk)}
+.sh-side button.on,.sh-side button.on:hover,.sh-side button.active,.sh-side button.active:hover:not(:disabled){background:var(--co);color:#fff;box-shadow:none}.sh-side button.on small,.sh-side button.active .st{color:#fff;opacity:1}
+.sh-side button:disabled{opacity:.6;cursor:default}
+.lawd{padding:16px;font-size:14px;line-height:1.5;color:var(--mute)}.lawd b{color:var(--ink)}
+/* 결과 보관 줄 · 목록 */
+.keepbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--zone);border-radius:4px;padding:12px 18px;margin-bottom:22px}.keepbar p{margin:0;font-size:14px;color:var(--mute)}.keepbar div{display:flex;flex-wrap:wrap;gap:8px}
+.k-btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}.k-btn.p{background:var(--co);border-color:var(--co);color:#fff}
+.k-list{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0 18px}.k-list th{font-size:14px;font-weight:500;color:var(--mute)}.k-list td,.k-list th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.k-list .act{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:860px){#sh-gates ol{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}#sh-gates li{padding:6px 8px;font-size:13px}#sh-gates b{font-size:15px}}
+@media(max-width:860px){.layout>div,#main,.view,.vals{min-width:0}.view,#main{overflow-x:auto}}
+@media print{#sh-head,#sh-gates,.keepbar{display:none!important}}
