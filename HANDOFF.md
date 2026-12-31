@@ -44,19 +44,18 @@
 - 원천징수이행상황신고서(withholding-tax-report): Windows Python + 한글 HWP 자동화라 웹 배포 불가 → '준비 중'으로 둠(사용자 결정). 웹 버전·안내 페이지가 생기면 url 채우기
 - 소득구분 에이전트(income-classifier-agent): Claude Code 에이전트 프로젝트라 웹 배포 불가 → '준비 중'으로 둠(사용자 결정)
 - 신고 일정에 공휴일 반영
-- 이야기만 하고 아직 안 한 것(사용자가 원하면): 첫 화면 제목을 세목별 분류에 맞게, 맨 위 검은 띠 영문 삭제
 - 부가가치세 도구가 생기면 부가가치세 탭 추가
 
 ## 주의할 점
-- 새 도구 추가: `<script>`의 `TOOLS` 배열에 객체 하나(`tab`: "wht"/"income"/"corp"/"etc"). 새 세목(예: 부가가치세)은 `TABS`에 한 줄 추가 — 메뉴 버튼 배치(.cats의 6칸 격자)도 같이 조정. 자세한 칸 설명은 배열 위 주석.
+- 새 도구 추가: `<script>`의 `TOOLS` 배열에 객체 하나(`tab`: "wht"/"income"/"corp"/"etc"). 새 세목(예: 부가가치세)은 `TABS`에 한 줄 추가 — 왼쪽 메뉴에도 `#이름` 링크를 한 줄 추가. 자세한 칸 설명은 배열 위 주석.
 - 신고 기한은 12월 결산 법인·일반 개인사업자 기준. 해마다 세법 개정 여부 확인.
 - USB가 FAT32라 git safe.directory 예외가 이 폴더에 등록돼 있음. 새 PC에서는 `git config --global --add safe.directory "<드라이브>:/홈페이지"` 필요.
 - USB 드라이브 문자가 바뀔 수 있음(D: → 2026-12-08엔 E:). safe.directory 예외는 드라이브 문자별이라, 바뀌면 그 문자로 다시 등록하거나 `git -c safe.directory=E:/홈페이지 ...`처럼 명령마다 붙임.
-- 디자인을 바꾸면 `모노톤.md`도 같이 고칠 것(다른 도구들이 이 문서로 디자인을 맞춤).
+- 디자인 기준은 `판단기틀/판단기틀.md`. 틀 원본(css·js)을 고치고 `판단기틀/적용.py`를 실행하면 모든 도구에 들어간다. 각 도구 저장소에서 따로 커밋·푸시해야 사이트에 반영된다.
 - 커밋 작성자는 이 저장소 로컬 설정(cho-kyeongseon, GitHub noreply 이메일).
 
 ## 실행 방법
-- 설치할 것 없음. `index.html`을 브라우저로 열면 됨(글꼴 Pretendard는 인터넷에서 불러옴).
+- 설치할 것 없음. `index.html`을 브라우저로 열면 됨(글꼴 Noto Sans KR은 인터넷에서 불러옴).
 - 배포: main에 푸시하면 Vercel이 자동 배포. 수동 확인은 `vercel.cmd ls sunny-tax --scope sunny-f574`(이 컴퓨터엔 vercel CLI가 없어 Vercel 화면에서 확인).
 
 ## 원본 자료 위치
